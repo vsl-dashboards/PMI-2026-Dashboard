@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ZYN &amp; IQOS TEREA — 2026 Quarterly Performance</title>
+<style>
+/* Theme tokens the dashboard expects from its host, for the standalone file. Light and dark follow the
+   viewer's system setting. Values follow the validated reference palette (surfaces, inks, gridlines). */
+:root {
+  color-scheme: light dark;
+  --font-anthropic-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-anthropic-serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  --cds-font-size-caption: 12px;
+  --cds-font-size-body: 14px;
+  --cds-font-size-heading: 18px;
+  --cds-font-weight-medium: 500;
+  --cds-pad-md: 12px;
+
+  --color-bg: #f9f9f9;
+  --color-panel: #ffffff;
+  --color-fg: #191919;
+  --color-fg-muted: #666666;
+  --color-border-line: rgba(11, 11, 11, 0.10);
+  --color-ok: #006c10;
+  --color-bad: #c62f30;
+  --color-warn: #a86a00;
+  --cds-text-secondary: #666666;
+  --cds-chart-grid: #e7e7e7;
+  --cds-chart-axis: #c2c2c2;
+  --cds-chart-muted: #b5b5b5;
+  --cds-border: rgba(11, 11, 11, 0.12);
+  --cds-surface-popover: #ffffff;
+  --cds-shadow-popover: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #0b0b0b;
+    --color-panel: #191919;
+    --color-fg: #efefef;
+    --color-fg-muted: #9c9c9c;
+    --color-border-line: rgba(255, 255, 255, 0.10);
+    --color-ok: #53c556;
+    --color-bad: #eb6263;
+    --color-warn: #fbb315;
+    --cds-text-secondary: #9c9c9c;
+    --cds-chart-grid: #303030;
+    --cds-chart-axis: #474747;
+    --cds-chart-muted: #5a5a5a;
+    --cds-border: rgba(255, 255, 255, 0.12);
+    --cds-surface-popover: #232323;
+    --cds-shadow-popover: 0 8px 24px rgba(0, 0, 0, 0.5);
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; background: var(--color-bg); color: var(--color-fg); }
+body { padding: 24px clamp(12px, 3vw, 40px) 40px; font-family: var(--font-anthropic-sans); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, dl, dd { margin: 0; }
+table { border-collapse: collapse; }
+
+.pm { font-family: var(--font-anthropic-sans); color: var(--color-fg); --pm-r: 14px; --pm-tint: color-mix(in oklab, var(--color-fg) 5%, transparent); --pm-line: var(--color-border-line); }
+.pm p { margin: 0; }
+.pm-k { display: block; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.pm-v { display: block; font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); line-height: 1.2; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.pm-s { display: block; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.45; }
+.pm-tag { display: inline-block; font-size: 11px; line-height: 18px; padding: 0 8px; border-radius: 999px; background: var(--pm-tint); color: var(--color-fg-muted); white-space: nowrap; }
+.pm-note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.45; }
+.pm-lede { font-size: var(--cds-font-size-body); line-height: 1.6; max-width: 80ch; }
+
+/* hero */
+.pm-hero { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px 40px; padding: 28px 30px; border: 1px solid var(--pm-line); border-radius: 18px; background: radial-gradient(130% 160% at 0% 0%, color-mix(in oklab, var(--pm-accent, var(--color-fg)) 16%, var(--color-panel)) 0%, var(--color-panel) 58%); }
+.pm-hero-main { flex: 1 1 520px; min-width: 0; }
+.pm-eyebrow { font-size: 11px; font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 8px !important; }
+.pm-title { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: clamp(26px, 3.2vw, 38px); line-height: 1.12; letter-spacing: -.01em; margin: 0 0 12px; }
+.pm-facts { display: grid; grid-template-columns: repeat(2, minmax(120px, auto)); gap: 8px; margin: 0; }
+.pm-facts > div { padding: 9px 14px; border-radius: 10px; background: color-mix(in oklab, var(--color-panel) 70%, transparent); border: 1px solid var(--pm-line); }
+.pm-facts dt { font-size: 11px; color: var(--color-fg-muted); text-transform: uppercase; letter-spacing: .06em; }
+.pm-facts dd { margin: 2px 0 0; font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); white-space: nowrap; }
+
+/* tabs */
+.pm-tabsbar { position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; padding: 14px 0; margin-bottom: 6px; background: color-mix(in oklab, var(--color-bg) 90%, transparent); backdrop-filter: blur(8px); }
+.pm-tabs { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--pm-tint); border: 1px solid var(--pm-line); max-width: 100%; overflow-x: auto; }
+.pm-tabbtn { appearance: none; border: 0; background: none; font: inherit; font-size: var(--cds-font-size-body); padding: 7px 20px; border-radius: 999px; color: var(--color-fg-muted); cursor: pointer; white-space: nowrap; }
+.pm-tabbtn:hover { color: var(--color-fg); }
+.pm-tabbtn[aria-selected="true"] { background: var(--color-panel); color: var(--color-fg); font-weight: var(--cds-font-weight-medium); box-shadow: 0 1px 3px color-mix(in oklab, black 18%, transparent), 0 0 0 1px var(--pm-line); }
+.pm-tabbtn:focus-visible, .pm-seg button:focus-visible, .pm-link:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
+.pm-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.pm-seg { display: inline-flex; border: 1px solid var(--pm-line); border-radius: 999px; padding: 3px; background: var(--color-panel); }
+.pm-seg button { appearance: none; border: 0; background: none; font: inherit; font-size: var(--cds-font-size-caption); padding: 5px 14px; border-radius: 999px; color: var(--color-fg-muted); cursor: pointer; }
+.pm-seg button[aria-pressed="true"] { background: var(--color-fg); color: var(--color-bg); font-weight: var(--cds-font-weight-medium); }
+
+/* layout */
+.pm-tab { display: grid; gap: 16px; }
+.pm-tab[hidden] { display: none; }
+.pm-grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 16px; align-items: stretch; }
+.pm-card { background: var(--color-panel); border: 1px solid var(--pm-line); border-radius: var(--pm-r); padding: 20px 22px; min-width: 0; box-shadow: 0 1px 2px color-mix(in oklab, black 6%, transparent); }
+.pm-card-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 20px; margin-bottom: 14px; }
+.pm-card-head .pm-legend { margin: 4px 0 0; }
+.pm-h2 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: 32px; line-height: 1.1; margin: 0; }
+.pm-h3 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0; line-height: 1.25; }
+.pm-cap { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.45; margin-top: 3px !important; max-width: 90ch; }
+.pm-gap { margin-top: 18px; }
+.pm-brandhead { display: grid; gap: 6px; padding-top: 4px; }
+.pm-brandtitle { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.pm-takeaway { padding: 14px 18px; border-radius: 12px; background: var(--pm-tint); border-left: 3px solid var(--pm-accent, var(--color-fg)); max-width: none; }
+
+/* KPI tiles */
+.pm-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 16px; }
+.pm-kpi { position: relative; display: flex; flex-direction: column; gap: 2px; padding: 18px 20px 14px; border: 1px solid var(--pm-line); border-radius: var(--pm-r); background: var(--color-panel); overflow: hidden; box-shadow: 0 1px 2px color-mix(in oklab, black 6%, transparent); }
+.pm-kpi::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--pm-accent, var(--color-fg)); }
+.pm-kpi .pm-k { font-size: 11px; text-transform: uppercase; letter-spacing: .07em; font-weight: var(--cds-font-weight-medium); }
+.pm-kpi .pm-v { font-size: 32px; letter-spacing: -.02em; line-height: 1.1; margin: 6px 0 4px; }
+.pm-kpi-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 12px; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.pm-kpi .pm-s { margin-bottom: 10px; }
+.pm-kpi .pm-kpi-foot { border-top: 1px dashed var(--pm-line); }
+
+/* deltas */
+.pm-delta { font-size: var(--cds-font-size-caption); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pm-up { color: var(--color-ok); }
+.pm-down { color: var(--color-bad); }
+.pm-flat { color: var(--color-fg-muted); }
+.pm-up::before { content: "▲ "; font-size: .8em; }
+.pm-down::before { content: "▼ "; font-size: .8em; }
+.pm-chip { display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px; font-weight: var(--cds-font-weight-medium); background: var(--pm-tint); }
+.pm-chip.pm-up { background: color-mix(in oklab, var(--color-ok) 15%, transparent); }
+.pm-chip.pm-down { background: color-mix(in oklab, var(--color-bad) 15%, transparent); }
+
+/* overview */
+.pm-ov { display: flex; flex-direction: column; padding: 22px 24px; }
+.pm-ov-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.pm-ov-name { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: 28px; line-height: 1.1; margin: 0; }
+.pm-ov-hero { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px 16px; margin: 16px 0 18px; }
+.pm-xl { display: block; font-size: 44px; font-weight: var(--cds-font-weight-medium); line-height: 1.05; letter-spacing: -.02em; margin-top: 4px; font-variant-numeric: tabular-nums; }
+.pm-ov-trend { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.pm-ov-trend .pm-chip { font-size: var(--cds-font-size-body); padding: 3px 12px; }
+.pm-ov-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--pm-line); border-radius: 12px; overflow: hidden; margin-bottom: 18px; }
+.pm-ov-stats > div { padding: 12px 14px; min-width: 0; }
+.pm-ov-stats > div + div { border-left: 1px solid var(--pm-line); }
+.pm-charthead { margin-bottom: 4px !important; font-weight: var(--cds-font-weight-medium); }
+.pm-ov-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-top: auto; padding-top: 14px; border-top: 1px solid var(--pm-line); }
+.pm-link { appearance: none; border: 1px solid var(--pm-line); background: var(--pm-tint); border-radius: 999px; padding: 6px 14px; font: inherit; font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); color: var(--color-fg); cursor: pointer; }
+.pm-link:hover { background: color-mix(in oklab, var(--color-fg) 10%, transparent); }
+@media (max-width: 640px) { .pm-ov-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pm-ov-stats > div:nth-child(3) { border-left: 0; } .pm-ov-stats > div:nth-child(n+3) { border-top: 1px solid var(--pm-line); } }
+
+/* charts */
+.pm-chart { position: relative; min-height: 190px; }
+.pm-chart.pm-tall { min-height: 300px; }
+.pm-chart.pm-mix { min-height: 190px; }
+.pm-svg { display: block; overflow: visible; }
+.pm-svg text { font-family: var(--font-anthropic-sans); font-size: var(--cds-font-size-caption); fill: var(--cds-text-secondary); }
+.pm-svg .pm-val { fill: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
+.pm-svg .pm-in { font-weight: var(--cds-font-weight-medium); }
+.pm-svg .pm-grid { stroke: var(--cds-chart-grid); stroke-width: 1; }
+.pm-svg .pm-axis { stroke: var(--cds-chart-axis); stroke-width: 1; }
+.pm-svg .pm-sep { stroke: var(--cds-chart-grid); stroke-width: 1; }
+.pm-svg .pm-hit { fill: transparent; cursor: default; }
+.pm-svg .pm-hit:focus { outline: none; }
+.pm-svg .pm-hit:focus-visible { fill: var(--cds-chart-grid); fill-opacity: .25; }
+.pm-partial { opacity: .78; }
+/* chart finish: tracks, hatching, focus on hover, entry motion */
+.pm-svg .pm-big { font-size: 14px; font-weight: 600; }
+.pm-svg .pm-sdelta { font-size: 11px; font-weight: var(--cds-font-weight-medium); }
+.pm-svg .pm-up { fill: var(--color-ok); }
+.pm-svg .pm-down { fill: var(--color-bad); }
+.pm-svg .pm-track { fill: color-mix(in oklab, var(--pm-accent, var(--color-fg)) 7%, transparent); transition: fill .2s ease; }
+.pm-svg .pm-hot > .pm-track { fill: color-mix(in oklab, var(--pm-accent, var(--color-fg)) 13%, transparent); }
+.pm-svg .pm-hatch { fill: var(--color-panel); opacity: .55; }
+.pm-svg .pm-mark { transition: opacity .2s ease; }
+.pm-svg.pm-focus .pm-mark:not(.pm-hot) { opacity: .38; }
+.pm-svg .pm-hot > g path, .pm-svg .pm-hot > rect { filter: brightness(1.08) saturate(1.15); }
+@keyframes pm-grow-y { from { transform: scaleY(0); } }
+@keyframes pm-grow-x { from { transform: scaleX(0); } }
+@keyframes pm-fade { from { opacity: 0; } }
+.pm-svg .pm-grow-y { transform-box: fill-box; transform-origin: 50% 100%; animation: pm-grow-y .8s cubic-bezier(.22, 1, .36, 1) both; }
+.pm-svg .pm-grow-x { transform-box: fill-box; transform-origin: 0 50%; animation: pm-grow-x .8s cubic-bezier(.22, 1, .36, 1) both; }
+.pm-svg .pm-fade-in { animation: pm-fade .5s ease-out both; }
+.pm-tip { position: absolute; z-index: 5; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: 8px; padding: 8px 10px; font-size: var(--cds-font-size-caption); min-width: 160px; max-width: 260px; }
+.pm-tip-h { font-weight: var(--cds-font-weight-medium); color: var(--color-fg); margin-bottom: 4px; }
+.pm-tip-r { display: flex; align-items: center; gap: 6px; color: var(--cds-text-secondary); line-height: 1.6; }
+.pm-tip-r b { margin-left: auto; padding-left: 12px; color: var(--color-fg); font-weight: var(--cds-font-weight-medium); font-variant-numeric: tabular-nums; }
+.pm-tip-total { border-top: 1px solid var(--cds-border); margin-top: 4px; padding-top: 4px; }
+.pm-sw { display: inline-block; width: 10px; height: 10px; border-radius: 3px; flex: none; background: var(--cds-chart-muted); }
+.pm-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: var(--cds-font-size-caption); color: var(--cds-text-secondary); margin-bottom: 12px; }
+.pm-legend > span { display: inline-flex; align-items: center; gap: 6px; }
+
+/* quarter table */
+.pm-qt { width: 100%; border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; }
+.pm-qt th { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); text-align: right; padding: 8px 16px 10px; border-bottom: 1px solid var(--pm-line); white-space: nowrap; }
+.pm-qt td { padding: 14px 16px; border-bottom: 1px solid var(--pm-line); text-align: right; vertical-align: middle; white-space: nowrap; }
+.pm-qt tr:last-child td { border-bottom: 0; }
+.pm-qt .pm-l { text-align: left; padding-left: 4px; }
+.pm-qt td.pm-l { font-weight: var(--cds-font-weight-medium); font-size: var(--cds-font-size-body); }
+.pm-qt .pm-num { display: block; font-size: 15px; font-weight: var(--cds-font-weight-medium); }
+.pm-qt .pm-qbar { display: block; height: 8px; margin: 8px 0 0 auto; border-radius: 4px; min-width: 2px; transform-origin: 100% 50%; animation: pm-grow-x .8s cubic-bezier(.22, 1, .36, 1) both; }
+.pm-qt .pm-qbar.pm-partial { background-image: repeating-linear-gradient(-45deg, transparent 0 3px, color-mix(in oklab, var(--color-panel) 55%, transparent) 3px 5px); }
+@media (prefers-reduced-motion: reduce) { .pm-svg .pm-grow-y, .pm-svg .pm-grow-x, .pm-svg .pm-fade-in, .pm-qt .pm-qbar { animation: none; } }
+.pm-qt .pm-ytd { background: var(--pm-tint); }
+.pm-qt th.pm-ytd { border-radius: 10px 10px 0 0; color: var(--color-fg); }
+.pm-qt tr:last-child td.pm-ytd { border-radius: 0 0 10px 10px; }
+.pm-qt td.pm-ytd .pm-num { font-size: 17px; }
+
+/* tables */
+.pm-xscroll { overflow-x: auto; }
+.pm-scroll { overflow: auto; max-height: 560px; }
+.pm-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+.pm-table th { text-align: right; font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); padding: 8px 10px; border-bottom: 1px solid var(--pm-line); white-space: nowrap; vertical-align: bottom; background: var(--color-panel); }
+.pm-scroll .pm-table th { position: sticky; top: 0; z-index: 1; }
+.pm-table td { text-align: right; padding: 7px 10px; border-bottom: 1px solid var(--pm-line); white-space: nowrap; vertical-align: middle; }
+.pm-table tbody tr:hover td { background: var(--pm-tint); }
+.pm-table tr:last-child td { border-bottom: 0; }
+.pm-table .pm-l { text-align: left; }
+.pm-table .pm-wrap { white-space: normal; min-width: 160px; }
+.pm-compact td { padding-top: 5px; padding-bottom: 5px; }
+.pm-badge { display: inline-block; font-size: 11px; line-height: 16px; border: 1px solid var(--pm-line); border-radius: 999px; padding: 0 6px; margin-left: 6px; color: var(--color-fg-muted); white-space: nowrap; }
+.pm-sharecell { display: inline-flex; align-items: center; gap: 8px; justify-content: flex-end; }
+.pm-bar { display: inline-block; height: 6px; border-radius: 3px; background: var(--cds-chart-muted); }
+.pm-chcell { display: inline-flex; align-items: center; gap: 8px; }
+.pm-fail { color: var(--color-bad); font-size: var(--cds-font-size-caption); padding: var(--cds-pad-md) 0; }
+
+/* re-orders */
+.pm-ro-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+.pm-stat { padding: 12px 14px; border-radius: 12px; background: var(--pm-tint); min-width: 0; }
+.pm-stat .pm-v { font-size: 24px; letter-spacing: -.01em; margin: 4px 0 2px; }
+
+@media (max-width: 560px) { .pm-hero { padding: 20px; } }
+
+@media print {
+  .pm-tabsbar, .pm-link { display: none !important; }
+  .pm-scroll { max-height: none; overflow: visible; }
+  .pm-tab + .pm-tab { break-before: page; }
+}
+
+/* Re-orders card: stats column beside the table, so it matches the Channel mix card's height */
+.pm-card[id$='-reorders'] { display: grid; grid-template-columns: minmax(170px, 210px) minmax(0, 1fr); column-gap: 18px; align-content: start; }
+.pm-card[id$='-reorders'] > .pm-card-head { grid-column: 1 / -1; }
+.pm-card[id$='-reorders'] .pm-ro-stats { grid-template-columns: 1fr; margin-bottom: 0; align-self: start; }
+@media (max-width: 1300px) { .pm-card[id$='-reorders'] { display: block; } .pm-card[id$='-reorders'] .pm-ro-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 14px; } }
+.pm-card[id$='-channels'] { display: flex; flex-direction: column; }
+.pm-card[id$='-channels'] > .pm-gap { margin-top: auto; padding-top: 18px; }
+
+</style>
+</head>
+<body>
+<div class="pm" id="pm-top">
+  <header class="pm-hero" id="pm-header">
+    <div class="pm-hero-main">
+      <p class="pm-eyebrow">VSL · PMI brand performance</p>
+      <h1 class="pm-title">ZYN &amp; IQOS TEREA: 2026 quarterly performance</h1>
+    </div>
+    <dl class="pm-facts" id="pm-facts">
+      <div><dt>Data to</dt><dd><span class="dash-skeleton" data-draw="val" data-source="quarters" data-field="end" data-where="brand=ZYN&amp;period=YTD" data-fmt="date">—</span></dd></div>
+      <div><dt>Q4 progress</dt><dd><span class="dash-skeleton" data-draw="val" data-source="quarters" data-field="days" data-where="brand=ZYN&amp;period=Q4" data-fmt="int">—</span> of 92 days</dd></div>
+      <div><dt>Channels</dt><dd>All trade</dd></div>
+      <div><dt>Net sales</dt><dd>Excluding VAT</dd></div>
+    </dl>
+  </header>
+
+  <div class="pm-tabsbar">
+    <nav class="pm-tabs" role="tablist" aria-label="Report sections">
+      <button type="button" class="pm-tabbtn" role="tab" data-tab="overview" aria-selected="true">Overview</button>
+      <button type="button" class="pm-tabbtn" role="tab" data-tab="zyn" aria-selected="false">ZYN</button>
+      <button type="button" class="pm-tabbtn" role="tab" data-tab="terea" aria-selected="false">IQOS TEREA</button>
+    </nav>
+    <div class="pm-toolbar" id="overview-controls" data-tab-show="overview">
+      <span>Chart shows</span>
+      <span class="pm-seg" role="group" aria-label="Overview chart period">
+        <button type="button" data-mode="total" aria-pressed="true">Quarter totals</button>
+        <button type="button" data-mode="month" aria-pressed="false">Per month</button>
+      </span>
+    </div>
+  </div>
+
+  <section class="pm-tab" id="overview" aria-label="Overview">
+    <div class="pm-grid2">
+<article class="pm-card pm-ov" id="ov-zyn">
+  <div class="pm-ov-head"><h2 class="pm-ov-name">ZYN</h2><span class="pm-tag">Nicotine pouches</span></div>
+  <div class="pm-ov-hero">
+    <div><span class="pm-k">Units sold, 2026 to date</span><span class="pm-xl"><span class="dash-skeleton" data-draw="val" data-source="quarters" data-field="units" data-where="brand=ZYN&amp;period=YTD" data-fmt="intk">—</span></span></div>
+    <div class="pm-ov-trend"><span class="pm-k">Q4 vs Q3, average month</span><span class="pm-delta pm-chip dash-skeleton" data-draw="delta" data-source="quarters" data-field="qoq_units_pm" data-where="brand=ZYN&amp;period=Q4">—</span></div>
+  </div>
+  <div class="pm-ov-stats">
+    <div><span class="pm-k">Net sales</span><span class="pm-v"><span class="dash-skeleton" data-draw="val" data-source="quarters" data-field="net_sales" data-where="brand=ZYN&amp;period=YTD" data-fmt="gbpk">—</span></span></div>
+    <div><span class="pm-k">Orders</span><span class="pm-v"><span class="dash-skeleton" data-draw="val" data-source="quarters" data-field="orders" data-where="brand=ZYN&amp;period=YTD" data-fmt="intk">—</span></span></div>
+    <div><span class="pm-k">Total stores</span><span class="pm-v"><span class="dash-skeleton" data-draw="val" data-source="quarters" data-field="stores" data-where="brand=ZYN&amp;period=YTD" data-fmt="int">—</span></span></div>
+    <div><span class="pm-k">Re-ordered</span><span class="pm-v"><span class="dash-skeleton" data-draw="val" data-source="quarters" data-field="reorder_rate" data-where="brand=ZYN&amp;period=YTD" data-fmt="pct0">—</span></span></div>
+  </div>
+  <p class="pm-k pm-charthead"><span data-mode-show="total">Units sold by quarter</span><span data-mode-show="month" hidden>Units sold by month</span></p>
+  <div class="pm-chart dash-skeleton" id="ov-zyn-quarters" data-mode-show="total" data-draw="qmini" data-brand="ZYN" data-source="quarters"></div>
+  <div class="pm-chart dash-skeleton" id="ov-zyn-months" data-mode-show="month" hidden data-draw="mmini" data-brand="ZYN" data-source="monthly"></div>
+  <div class="pm-ov-foot">
+    <span class="pm-s">Net sales Q4 vs Q3, average month: <span class="pm-delta dash-skeleton" data-draw="delta" data-source="quarters" data-field="qoq_sales_pm" data-where="brand=ZYN&amp;period=Q4">—</span></span>
+    <button type="button" class="pm-link" data-goto="zyn">Open the ZYN report <span aria-hidden="true">→</span></button>
+  </div>
+</article>
+<article class="pm-card pm-ov" id="ov-terea">
+  <div class="pm-ov-head"><h2 class="pm-ov-name">IQOS TEREA</h2><span class="pm-tag">Heated tobacco sticks</span></div>
+  <div class="pm-ov-hero">
+    <div><span class="pm-k">Units sold, 2026 to date</span><span class="pm-xl"><span class="dash-skeleton" data-draw="val" data-source="quarters" data-field="units" data-where="brand=TEREA&amp;period=YTD" data-fmt="intk">—</span></span></div>
+    <div class="pm-ov-trend"><span class="pm-k">Q4 vs Q3, average month</span><span class="pm-delta pm-chip dash-skeleton" data-draw="delta" data-source="quarters" data-field="qoq_units_pm" data-where="brand=TEREA&amp;period=Q4">—</span></div>
+  </div>
+  <div class="pm-ov-stats">
+    <div><span class="pm-k">Net sales</span><span class="pm-v"><span class="dash-skeleton" data-draw="val" data-source="quarters" data-field="net_sales" data-where="brand=TEREA&amp;period=YTD" data-fmt="gbpk">—</span></span></div>
+    <div><span class="pm-k">Orders</span><span class="pm-v"><span class="dash-skeleton" data-draw="val" data-source="quarters" data-field="orders" data-where="brand=TEREA&amp;period=YTD" data-fmt="intk">—</span></span></div>
+    <div><span class="pm-k">Total stores</span><span class="pm-v"><span class="dash-skeleton" data-draw="val" data-source="quarters" data-field="stores" data-where="brand=TEREA&amp;period=YTD" data-fmt="int">—</span></span></div>
+    <div><span class="pm-k">Re-ordered</span><span class="pm-v"><span class="dash-skeleton" data-draw="val" data-source="quarters" data-field="reorder_rate" data-where="brand=TEREA&amp;period=YTD" data-fmt="pct0">—</span></span></div>
+  </div>
+  <p class="pm-k pm-charthead"><span data-mode-show="total">Units sold by quarter</span><span data-mode-show="month" hidden>Units sold by month</span></p>
+  <div class="pm-chart dash-skeleton" id="ov-terea-quarters" data-mode-show="total" data-draw="qmini" data-brand="TEREA" data-source="quarters"></div>
+  <div class="pm-chart dash-skeleton" id="ov-terea-months" data-mode-show="month" hidden data-draw="mmini" data-brand="TEREA" data-source="monthly"></div>
+  <div class="pm-ov-foot">
+    <span class="pm-s">Net sales Q4 vs Q3, average month: <span class="pm-delta dash-skeleton" data-draw="delta" data-source="quarters" data-field="qoq_sales_pm" data-where="brand=TEREA&amp;period=Q4">—</span></span>
+    <button type="button" class="pm-link" data-goto="terea">Open the IQOS TEREA report <span aria-hidden="true">→</span></button>
+  </div>
+</article></div>
+  </section>
+
+<section class="pm-tab" id="zyn" hidden aria-label="ZYN">
+  <div class="pm-brandhead">
+    <div class="pm-brandtitle"><h2 class="pm-h2" id="zyn-title">ZYN</h2><span class="pm-tag">Nicotine pouches</span></div>
+  </div>
+
+  <div class="pm-kpis" id="zyn-kpis">
+    <div class="pm-kpi"><span class="pm-k">Units sold</span><span class="pm-v"><span class="dash-skeleton" data-draw="val" data-source="quarters" data-field="units" data-where="brand=ZYN&amp;period=YTD" data-fmt="intk">—</span></span><span class="pm-s"><span class="dash-skeleton" data-draw="val" data-source="quarters" data-field="units_per_month" data-where="brand=ZYN&amp;period=YTD" data-fmt="int">—</span> a month on average</span><div class="pm-kpi-foot"><span>Q4 vs Q3</span><span class="pm-delta pm-chip dash-skeleton" data-draw="delta" data-source="quarters" data-field="qoq_units_pm" data-where="brand=ZYN&amp;period=Q4">—</span></div></div>
+    <div class="pm-kpi"><span class="pm-k">Net sales</span><span class="pm-v"><span class="dash-skeleton" data-draw="val" data-source="quarters" data-field="net_sales" data-where="brand=ZYN&amp;period=YTD" data-fmt="gbpk">—</span></span><span class="pm-s"><span class="dash-skeleton" data-draw="val" data-source="quarters" data-field="sales_per_month" data-where="brand=ZYN&amp;period=YTD" data-fmt="gbp">—</span> a month on average</span><div class="pm-kpi-foot"><span>Q4 vs Q3</span><span class="pm-delta pm-chip dash-skeleton" data-draw="delta" data-source="quarters" data-field="qoq_sales_pm" data-where="brand=ZYN&amp;period=Q4">—</span></div></div>
+    <div class="pm-kpi"><span class="pm-k">Orders</span><span class="pm-v"><span class="dash-skeleton" data-draw="val" data-source="quarters" data-field="orders" data-where="brand=ZYN&amp;period=YTD" data-fmt="int">—</span></span><span class="pm-s"><span class="dash-skeleton" data-draw="val" data-source="quarters" data-field="sales_per_order" data-where="brand=ZYN&amp;period=YTD" data-fmt="gbp">—</span> average order</span><div class="pm-kpi-foot"><span>Q4 vs Q3</span><span class="pm-delta pm-chip dash-skeleton" data-draw="delta" data-source="quarters" data-field="qoq_orders_pm" data-where="brand=ZYN&amp;period=Q4">—</span></div></div>
+    <div class="pm-kpi"><span class="pm-k">Total stores</span><span class="pm-v"><span class="dash-skeleton" data-draw="val" data-source="quarters" data-field="stores" data-where="brand=ZYN&amp;period=YTD" data-fmt="int">—</span></span><span class="pm-s"><span class="dash-skeleton" data-draw="val" data-source="quarters" data-field="new_stores" data-where="brand=ZYN&amp;period=YTD" data-fmt="int">—</span> ordered ZYN for the first time</span><div class="pm-kpi-foot"><span>Q4 vs Q3</span><span class="pm-delta pm-chip dash-skeleton" data-draw="delta" data-source="quarters" data-field="qoq_stores" data-where="brand=ZYN&amp;period=Q4">—</span></div></div>
+  </div>
+
+  <div class="pm-card" id="zyn-quarters">
+    <div class="pm-card-head"><div><h3 class="pm-h3">Quarter by quarter</h3></div></div>
+    <div class="pm-xscroll"><table class="pm-qt" id="zyn-quarter-table" data-source="scorecard" data-row-key="key" aria-label="ZYN by quarter, 2026">
+      <thead><tr><th class="pm-l" data-field="metric">Metric</th><th data-field="q1">Q1</th><th data-field="q2">Q2</th><th data-field="q3">Q3</th><th data-field="q4">Q4 to date</th><th class="pm-ytd" data-field="ytd">2026 to date</th></tr></thead>
+      <tbody data-draw="qtable" data-brand="ZYN"></tbody>
+    </table></div>
+  </div>
+
+  <div class="pm-card" id="zyn-monthly" data-source="monthly">
+    <div class="pm-card-head"><div><h3 class="pm-h3">Units sold by month and channel</h3></div><div class="pm-legend"><span><i class="pm-sw" data-ch="Trade App"></i>Trade App</span><span><i class="pm-sw" data-ch="Vape Retailer"></i>Vape Retailer</span><span><i class="pm-sw" data-ch="Sub Distro"></i>Sub Distro</span><span><i class="pm-sw" data-ch="FMCG Wholesaler"></i>FMCG Wholesaler</span><span><i class="pm-sw" data-ch="International Distributor"></i>International Distributor</span></div></div>
+    <div class="pm-chart pm-tall dash-skeleton" id="zyn-monthly-chart" data-draw="monthly" data-brand="ZYN" data-source="monthly"></div>
+  </div>
+
+  <div class="pm-grid2">
+    <div class="pm-card" id="zyn-channels" data-source="channels">
+      <div class="pm-card-head"><div><h3 class="pm-h3">Channel mix</h3></div></div>
+      <div class="pm-legend"><span><i class="pm-sw" data-ch="Trade App"></i>Trade App</span><span><i class="pm-sw" data-ch="Vape Retailer"></i>Vape Retailer</span><span><i class="pm-sw" data-ch="Sub Distro"></i>Sub Distro</span><span><i class="pm-sw" data-ch="FMCG Wholesaler"></i>FMCG Wholesaler</span><span><i class="pm-sw" data-ch="International Distributor"></i>International Distributor</span></div>
+      <div class="pm-chart pm-mix dash-skeleton" id="zyn-channel-mix" data-draw="mixbar" data-kind="channel" data-brand="ZYN" data-source="channels"></div>
+      <div class="pm-xscroll pm-gap">
+        <table class="pm-table" id="zyn-channel-table" data-source="channels" data-row-key="key" aria-label="ZYN channels, 2026 to date">
+          <thead><tr><th class="pm-l" data-field="channel">Channel, 2026</th><th data-field="units">Units</th><th data-field="share_units">Share</th><th data-field="net_sales">Net sales</th><th data-field="stores">Stores</th><th data-field="net_price">Net price per can</th></tr></thead>
+          <tbody data-draw="chantable" data-brand="ZYN"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="pm-card" id="zyn-reorders">
+      <div class="pm-card-head"><div><h3 class="pm-h3">Re-orders</h3></div></div>
+      <div class="pm-ro-stats">
+        <div class="pm-stat"><span class="pm-k">Ordered more than once</span><span class="pm-v"><span class="dash-skeleton" data-draw="val" data-source="quarters" data-field="reorder_rate" data-where="brand=ZYN&amp;period=YTD" data-fmt="pct">—</span></span><span class="pm-s"><span class="dash-skeleton" data-draw="val" data-source="quarters" data-field="reorder_stores" data-where="brand=ZYN&amp;period=YTD" data-fmt="int">—</span> of <span class="dash-skeleton" data-draw="val" data-source="quarters" data-field="stores" data-where="brand=ZYN&amp;period=YTD" data-fmt="int">—</span> stores</span></div>
+        <div class="pm-stat"><span class="pm-k">Their share of orders</span><span class="pm-v"><span class="dash-skeleton" data-draw="val" data-source="quarters" data-field="reorder_order_share" data-where="brand=ZYN&amp;period=YTD" data-fmt="pct">—</span></span><span class="pm-s">of <span class="dash-skeleton" data-draw="val" data-source="quarters" data-field="orders" data-where="brand=ZYN&amp;period=YTD" data-fmt="int">—</span> orders in 2026</span></div>
+      </div>
+      <div class="pm-xscroll">
+        <table class="pm-table pm-compact" id="zyn-reorder-table" data-source="reorders" data-row-key="key" aria-label="ZYN stores by number of orders, 2026">
+          <thead><tr><th class="pm-l" data-field="orders_label">No. orders</th><th data-field="stores">No. stores</th><th data-field="share_stores">Share of stores</th><th data-field="share_orders">Share of orders</th></tr></thead>
+          <tbody data-draw="reorders" data-brand="ZYN"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="pm-card" id="zyn-products">
+    <div class="pm-card-head"><div><h3 class="pm-h3">Products</h3></div></div>
+    <div class="pm-scroll">
+      <table class="pm-table" id="zyn-product-table" data-source="skus" data-row-key="key" aria-label="ZYN products, 2026">
+        <thead><tr><th data-field="rank">#</th><th class="pm-l" data-field="product">Product</th><th data-field="q1">Q1</th><th data-field="q2">Q2</th><th data-field="q3">Q3</th><th data-field="q4">Q4 to date</th><th data-field="ytd_units">2026 units</th><th data-field="share">Share</th><th data-field="ytd_sales">Net sales</th></tr></thead>
+        <tbody data-draw="skus" data-brand="ZYN"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="pm-tab" id="terea" hidden aria-label="IQOS TEREA">
+  <div class="pm-brandhead">
+    <div class="pm-brandtitle"><h2 class="pm-h2" id="terea-title">IQOS TEREA</h2><span class="pm-tag">Heated tobacco sticks</span></div>
+  </div>
+
+  <div class="pm-kpis" id="terea-kpis">
+    <div class="pm-kpi"><span class="pm-k">Units sold</span><span class="pm-v"><span class="dash-skeleton" data-draw="val" data-source="quarters" data-field="units" data-where="brand=TEREA&amp;period=YTD" data-fmt="intk">—</span></span><span class="pm-s"><span class="dash-skeleton" data-draw="val" data-source="quarters" data-field="units_per_month" data-where="brand=TEREA&amp;period=YTD" data-fmt="int">—</span> a month on average</span><div class="pm-kpi-foot"><span>Q4 vs Q3</span><span class="pm-delta pm-chip dash-skeleton" data-draw="delta" data-source="quarters" data-field="qoq_units_pm" data-where="brand=TEREA&amp;period=Q4">—</span></div></div>
+    <div class="pm-kpi"><span class="pm-k">Net sales</span><span class="pm-v"><span class="dash-skeleton" data-draw="val" data-source="quarters" data-field="net_sales" data-where="brand=TEREA&amp;period=YTD" data-fmt="gbpk">—</span></span><span class="pm-s"><span class="dash-skeleton" data-draw="val" data-source="quarters" data-field="sales_per_month" data-where="brand=TEREA&amp;period=YTD" data-fmt="gbp">—</span> a month on average</span><div class="pm-kpi-foot"><span>Q4 vs Q3</span><span class="pm-delta pm-chip dash-skeleton" data-draw="delta" data-source="quarters" data-field="qoq_sales_pm" data-where="brand=TEREA&amp;period=Q4">—</span></div></div>
+    <div class="pm-kpi"><span class="pm-k">Orders</span><span class="pm-v"><span class="dash-skeleton" data-draw="val" data-source="quarters" data-field="orders" data-where="brand=TEREA&amp;period=YTD" data-fmt="int">—</span></span><span class="pm-s"><span class="dash-skeleton" data-draw="val" data-source="quarters" data-field="sales_per_order" data-where="brand=TEREA&amp;period=YTD" data-fmt="gbp">—</span> average order</span><div class="pm-kpi-foot"><span>Q4 vs Q3</span><span class="pm-delta pm-chip dash-skeleton" data-draw="delta" data-source="quarters" data-field="qoq_orders_pm" data-where="brand=TEREA&amp;period=Q4">—</span></div></div>
+    <div class="pm-kpi"><span class="pm-k">Total stores</span><span class="pm-v"><span class="dash-skeleton" data-draw="val" data-source="quarters" data-field="stores" data-where="brand=TEREA&amp;period=YTD" data-fmt="int">—</span></span><span class="pm-s"><span class="dash-skeleton" data-draw="val" data-source="quarters" data-field="new_stores" data-where="brand=TEREA&amp;period=YTD" data-fmt="int">—</span> ordered IQOS TEREA for the first time</span><div class="pm-kpi-foot"><span>Q4 vs Q3</span><span class="pm-delta pm-chip dash-skeleton" data-draw="delta" data-source="quarters" data-field="qoq_stores" data-where="brand=TEREA&amp;period=Q4">—</span></div></div>
+  </div>
+
+  <div class="pm-card" id="terea-quarters">
+    <div class="pm-card-head"><div><h3 class="pm-h3">Quarter by quarter</h3></div></div>
+    <div class="pm-xscroll"><table class="pm-qt" id="terea-quarter-table" data-source="scorecard" data-row-key="key" aria-label="IQOS TEREA by quarter, 2026">
+      <thead><tr><th class="pm-l" data-field="metric">Metric</th><th data-field="q1">Q1</th><th data-field="q2">Q2</th><th data-field="q3">Q3</th><th data-field="q4">Q4 to date</th><th class="pm-ytd" data-field="ytd">2026 to date</th></tr></thead>
+      <tbody data-draw="qtable" data-brand="TEREA"></tbody>
+    </table></div>
+  </div>
+
+  <div class="pm-card" id="terea-monthly" data-source="monthly">
+    <div class="pm-card-head"><div><h3 class="pm-h3">Units sold by month and channel</h3></div><div class="pm-legend"><span><i class="pm-sw" data-ch="Trade App"></i>Trade App</span><span><i class="pm-sw" data-ch="Vape Retailer"></i>Vape Retailer</span><span><i class="pm-sw" data-ch="Sub Distro"></i>Sub Distro</span><span><i class="pm-sw" data-ch="FMCG Wholesaler"></i>FMCG Wholesaler</span></div></div>
+    <div class="pm-chart pm-tall dash-skeleton" id="terea-monthly-chart" data-draw="monthly" data-brand="TEREA" data-source="monthly"></div>
+  </div>
+
+  <div class="pm-grid2">
+    <div class="pm-card" id="terea-channels" data-source="channels">
+      <div class="pm-card-head"><div><h3 class="pm-h3">Channel mix</h3></div></div>
+      <div class="pm-legend"><span><i class="pm-sw" data-ch="Trade App"></i>Trade App</span><span><i class="pm-sw" data-ch="Vape Retailer"></i>Vape Retailer</span><span><i class="pm-sw" data-ch="Sub Distro"></i>Sub Distro</span><span><i class="pm-sw" data-ch="FMCG Wholesaler"></i>FMCG Wholesaler</span></div>
+      <div class="pm-chart pm-mix dash-skeleton" id="terea-channel-mix" data-draw="mixbar" data-kind="channel" data-brand="TEREA" data-source="channels"></div>
+      <div class="pm-xscroll pm-gap">
+        <table class="pm-table" id="terea-channel-table" data-source="channels" data-row-key="key" aria-label="IQOS TEREA channels, 2026 to date">
+          <thead><tr><th class="pm-l" data-field="channel">Channel, 2026</th><th data-field="units">Units</th><th data-field="share_units">Share</th><th data-field="net_sales">Net sales</th><th data-field="stores">Stores</th><th data-field="net_price">Net price per pack</th></tr></thead>
+          <tbody data-draw="chantable" data-brand="TEREA"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="pm-card" id="terea-reorders">
+      <div class="pm-card-head"><div><h3 class="pm-h3">Re-orders</h3></div></div>
+      <div class="pm-ro-stats">
+        <div class="pm-stat"><span class="pm-k">Ordered more than once</span><span class="pm-v"><span class="dash-skeleton" data-draw="val" data-source="quarters" data-field="reorder_rate" data-where="brand=TEREA&amp;period=YTD" data-fmt="pct">—</span></span><span class="pm-s"><span class="dash-skeleton" data-draw="val" data-source="quarters" data-field="reorder_stores" data-where="brand=TEREA&amp;period=YTD" data-fmt="int">—</span> of <span class="dash-skeleton" data-draw="val" data-source="quarters" data-field="stores" data-where="brand=TEREA&amp;period=YTD" data-fmt="int">—</span> stores</span></div>
+        <div class="pm-stat"><span class="pm-k">Their share of orders</span><span class="pm-v"><span class="dash-skeleton" data-draw="val" data-source="quarters" data-field="reorder_order_share" data-where="brand=TEREA&amp;period=YTD" data-fmt="pct">—</span></span><span class="pm-s">of <span class="dash-skeleton" data-draw="val" data-source="quarters" data-field="orders" data-where="brand=TEREA&amp;period=YTD" data-fmt="int">—</span> orders in 2026</span></div>
+      </div>
+      <div class="pm-xscroll">
+        <table class="pm-table pm-compact" id="terea-reorder-table" data-source="reorders" data-row-key="key" aria-label="IQOS TEREA stores by number of orders, 2026">
+          <thead><tr><th class="pm-l" data-field="orders_label">No. orders</th><th data-field="stores">No. stores</th><th data-field="share_stores">Share of stores</th><th data-field="share_orders">Share of orders</th></tr></thead>
+          <tbody data-draw="reorders" data-brand="TEREA"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="pm-card" id="terea-products">
+    <div class="pm-card-head"><div><h3 class="pm-h3">Products</h3></div></div>
+    <div class="pm-scroll">
+      <table class="pm-table" id="terea-product-table" data-source="skus" data-row-key="key" aria-label="IQOS TEREA products, 2026">
+        <thead><tr><th data-field="rank">#</th><th class="pm-l" data-field="product">Product</th><th class="pm-l" data-field="segment">Range</th><th data-field="q1">Q1</th><th data-field="q2">Q2</th><th data-field="q3">Q3</th><th data-field="q4">Q4 to date</th><th data-field="ytd_units">2026 units</th><th data-field="share">Share</th><th data-field="ytd_sales">Net sales</th></tr></thead>
+        <tbody data-draw="skus" data-brand="TEREA"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+</div>
+<script>
+window.__PM_DATA__ = {"quarters":[{"brand":"ZYN","period":"Q1","unit":"cans","label":"Q1 2026","start":"2026-01-01","end":"2026-03-31","days":90,"months":3.0,"partial":false,"units":69714,"net_sales":90869.24,"orders":1937,"stores":894,"new_stores":300,"returning_stores":594,"units_per_month":23238.0,"sales_per_month":30289.75,"orders_per_month":646.0,"sales_per_order":46.91,"qoq_units_pm":null,"qoq_sales_pm":null,"qoq_orders_pm":null,"prior_stores_same_days":null,"qoq_stores":null,"reorder_stores":null,"reorder_rate":null,"reorder_order_share":null},{"brand":"ZYN","period":"Q2","unit":"cans","label":"Q2 2026","start":"2026-04-01","end":"2026-06-30","days":91,"months":3.0,"partial":false,"units":171859,"net_sales":198547.11,"orders":2200,"stores":972,"new_stores":302,"returning_stores":670,"units_per_month":57286.0,"sales_per_month":66182.37,"orders_per_month":733.0,"sales_per_order":90.25,"qoq_units_pm":1.4652,"qoq_sales_pm":1.185,"qoq_orders_pm":0.1358,"prior_stores_same_days":894,"qoq_stores":0.0872,"reorder_stores":null,"reorder_rate":null,"reorder_order_share":null},{"brand":"ZYN","period":"Q3","unit":"cans","label":"Q3 2026","start":"2026-07-01","end":"2026-09-30","days":92,"months":3.0,"partial":false,"units":157519,"net_sales":357763.02,"orders":4071,"stores":2166,"new_stores":1486,"returning_stores":680,"units_per_month":52506.0,"sales_per_month":119254.34,"orders_per_month":1357.0,"sales_per_order":87.88,"qoq_units_pm":-0.0834,"qoq_sales_pm":0.8019,"qoq_orders_pm":0.8505,"prior_stores_same_days":972,"qoq_stores":1.2284,"reorder_stores":null,"reorder_rate":null,"reorder_order_share":null},{"brand":"ZYN","period":"Q4","unit":"cans","label":"Q4 2026","start":"2026-10-01","end":"2026-12-06","days":67,"months":2.194,"partial":true,"units":134855,"net_sales":284056.57,"orders":2948,"stores":1397,"new_stores":182,"returning_stores":1215,"units_per_month":61478.0,"sales_per_month":129496.38,"orders_per_month":1344.0,"sales_per_order":96.36,"qoq_units_pm":0.1709,"qoq_sales_pm":0.0859,"qoq_orders_pm":-0.0096,"prior_stores_same_days":2014,"qoq_stores":-0.3064,"reorder_stores":null,"reorder_rate":null,"reorder_order_share":null},{"brand":"ZYN","period":"YTD","unit":"cans","label":"2026 to date","start":"2026-01-01","end":"2026-12-06","days":340,"months":11.194,"partial":false,"units":533947,"net_sales":931235.94,"orders":11156,"stores":3217,"new_stores":2270,"returning_stores":947,"units_per_month":47701.0,"sales_per_month":83193.99,"orders_per_month":997.0,"sales_per_order":83.47,"qoq_units_pm":null,"qoq_sales_pm":null,"qoq_orders_pm":null,"prior_stores_same_days":null,"qoq_stores":null,"reorder_stores":1801,"reorder_rate":0.5598,"reorder_order_share":0.8731},{"brand":"TEREA","period":"Q1","unit":"packs","label":"Q1 2026","start":"2026-01-01","end":"2026-03-31","days":90,"months":3.0,"partial":false,"units":665448,"net_sales":2948661.28,"orders":5147,"stores":1421,"new_stores":406,"returning_stores":1015,"units_per_month":221816.0,"sales_per_month":982887.09,"orders_per_month":1716.0,"sales_per_order":572.89,"qoq_units_pm":null,"qoq_sales_pm":null,"qoq_orders_pm":null,"prior_stores_same_days":null,"qoq_stores":null,"reorder_stores":null,"reorder_rate":null,"reorder_order_share":null},{"brand":"TEREA","period":"Q2","unit":"packs","label":"Q2 2026","start":"2026-04-01","end":"2026-06-30","days":91,"months":3.0,"partial":false,"units":695135,"net_sales":3108847.16,"orders":6334,"stores":1610,"new_stores":417,"returning_stores":1193,"units_per_month":231712.0,"sales_per_month":1036282.39,"orders_per_month":2111.0,"sales_per_order":490.82,"qoq_units_pm":0.0446,"qoq_sales_pm":0.0543,"qoq_orders_pm":0.2306,"prior_stores_same_days":1421,"qoq_stores":0.133,"reorder_stores":null,"reorder_rate":null,"reorder_order_share":null},{"brand":"TEREA","period":"Q3","unit":"packs","label":"Q3 2026","start":"2026-07-01","end":"2026-09-30","days":92,"months":3.0,"partial":false,"units":1109685,"net_sales":4967651.33,"orders":6343,"stores":1602,"new_stores":338,"returning_stores":1264,"units_per_month":369895.0,"sales_per_month":1655883.78,"orders_per_month":2114.0,"sales_per_order":783.17,"qoq_units_pm":0.5964,"qoq_sales_pm":0.5979,"qoq_orders_pm":0.0014,"prior_stores_same_days":1610,"qoq_stores":-0.005,"reorder_stores":null,"reorder_rate":null,"reorder_order_share":null},{"brand":"TEREA","period":"Q4","unit":"packs","label":"Q4 2026","start":"2026-10-01","end":"2026-12-06","days":67,"months":2.194,"partial":true,"units":594610,"net_sales":2772901.78,"orders":4539,"stores":1498,"new_stores":242,"returning_stores":1256,"units_per_month":271072.0,"sales_per_month":1264116.99,"orders_per_month":2069.0,"sales_per_order":610.91,"qoq_units_pm":-0.2672,"qoq_sales_pm":-0.2366,"qoq_orders_pm":-0.0213,"prior_stores_same_days":1371,"qoq_stores":0.0926,"reorder_stores":null,"reorder_rate":null,"reorder_order_share":null},{"brand":"TEREA","period":"YTD","unit":"packs","label":"2026 to date","start":"2026-01-01","end":"2026-12-06","days":340,"months":11.194,"partial":false,"units":3064878,"net_sales":13798061.55,"orders":22363,"stores":2693,"new_stores":1403,"returning_stores":1290,"units_per_month":273808.0,"sales_per_month":1232679.85,"orders_per_month":1998.0,"sales_per_order":617.0,"qoq_units_pm":null,"qoq_sales_pm":null,"qoq_orders_pm":null,"prior_stores_same_days":null,"qoq_stores":null,"reorder_stores":1893,"reorder_rate":0.7029,"reorder_order_share":0.9642}],"channels":[{"key":"ZYN|Q1|Trade App","brand":"ZYN","period":"Q1","channel":"Trade App","units":21155,"net_sales":30759.9,"orders":1548,"stores":769,"share_units":0.3035,"share_sales":0.3385,"net_price":1.45},{"key":"ZYN|Q1|Vape Retailer","brand":"ZYN","period":"Q1","channel":"Vape Retailer","units":19616,"net_sales":27140.74,"orders":367,"stores":116,"share_units":0.2814,"share_sales":0.2987,"net_price":1.38},{"key":"ZYN|Q1|Sub Distro","brand":"ZYN","period":"Q1","channel":"Sub Distro","units":27173,"net_sales":30717.9,"orders":18,"stores":6,"share_units":0.3898,"share_sales":0.338,"net_price":1.13},{"key":"ZYN|Q1|FMCG Wholesaler","brand":"ZYN","period":"Q1","channel":"FMCG Wholesaler","units":1370,"net_sales":1650.7,"orders":3,"stores":2,"share_units":0.0197,"share_sales":0.0182,"net_price":1.2},{"key":"ZYN|Q1|International Distributor","brand":"ZYN","period":"Q1","channel":"International Distributor","units":400,"net_sales":600.0,"orders":1,"stores":1,"share_units":0.0057,"share_sales":0.0066,"net_price":1.5},{"key":"ZYN|Q2|Trade App","brand":"ZYN","period":"Q2","channel":"Trade App","units":30945,"net_sales":41355.13,"orders":1861,"stores":864,"share_units":0.1801,"share_sales":0.2083,"net_price":1.34},{"key":"ZYN|Q2|Vape Retailer","brand":"ZYN","period":"Q2","channel":"Vape Retailer","units":16534,"net_sales":22507.58,"orders":314,"stores":101,"share_units":0.0962,"share_sales":0.1134,"net_price":1.36},{"key":"ZYN|Q2|Sub Distro","brand":"ZYN","period":"Q2","channel":"Sub Distro","units":124380,"net_sales":134684.4,"orders":25,"stores":7,"share_units":0.7237,"share_sales":0.6783,"net_price":1.08},{"key":"ZYN|Q3|Trade App","brand":"ZYN","period":"Q3","channel":"Trade App","units":58555,"net_sales":186634.8,"orders":3673,"stores":2028,"share_units":0.3717,"share_sales":0.5217,"net_price":3.19},{"key":"ZYN|Q3|Vape Retailer","brand":"ZYN","period":"Q3","channel":"Vape Retailer","units":14404,"net_sales":34231.22,"orders":368,"stores":133,"share_units":0.0914,"share_sales":0.0957,"net_price":2.38},{"key":"ZYN|Q3|Sub Distro","brand":"ZYN","period":"Q3","channel":"Sub Distro","units":84510,"net_sales":136762.0,"orders":29,"stores":4,"share_units":0.5365,"share_sales":0.3823,"net_price":1.62},{"key":"ZYN|Q3|International Distributor","brand":"ZYN","period":"Q3","channel":"International Distributor","units":50,"net_sales":135.0,"orders":1,"stores":1,"share_units":0.0003,"share_sales":0.0004,"net_price":2.7},{"key":"ZYN|Q4|Trade App","brand":"ZYN","period":"Q4","channel":"Trade App","units":37817,"net_sales":105845.87,"orders":2667,"stores":1285,"share_units":0.2804,"share_sales":0.3726,"net_price":2.8},{"key":"ZYN|Q4|Vape Retailer","brand":"ZYN","period":"Q4","channel":"Vape Retailer","units":8058,"net_sales":21598.2,"orders":251,"stores":104,"share_units":0.0598,"share_sales":0.076,"net_price":2.68},{"key":"ZYN|Q4|Sub Distro","brand":"ZYN","period":"Q4","channel":"Sub Distro","units":85700,"net_sales":149296.5,"orders":28,"stores":6,"share_units":0.6355,"share_sales":0.5256,"net_price":1.74},{"key":"ZYN|Q4|FMCG Wholesaler","brand":"ZYN","period":"Q4","channel":"FMCG Wholesaler","units":3080,"net_sales":6776.0,"orders":1,"stores":1,"share_units":0.0228,"share_sales":0.0239,"net_price":2.2},{"key":"ZYN|Q4|International Distributor","brand":"ZYN","period":"Q4","channel":"International Distributor","units":200,"net_sales":540.0,"orders":1,"stores":1,"share_units":0.0015,"share_sales":0.0019,"net_price":2.7},{"key":"ZYN|YTD|Trade App","brand":"ZYN","period":"YTD","channel":"Trade App","units":148472,"net_sales":364595.7,"orders":9749,"stores":2957,"share_units":0.2781,"share_sales":0.3915,"net_price":2.46},{"key":"ZYN|YTD|Vape Retailer","brand":"ZYN","period":"YTD","channel":"Vape Retailer","units":58612,"net_sales":105477.74,"orders":1300,"stores":245,"share_units":0.1098,"share_sales":0.1133,"net_price":1.8},{"key":"ZYN|YTD|Sub Distro","brand":"ZYN","period":"YTD","channel":"Sub Distro","units":321763,"net_sales":451460.8,"orders":100,"stores":12,"share_units":0.6026,"share_sales":0.4848,"net_price":1.4},{"key":"ZYN|YTD|FMCG Wholesaler","brand":"ZYN","period":"YTD","channel":"FMCG Wholesaler","units":4450,"net_sales":8426.7,"orders":4,"stores":2,"share_units":0.0083,"share_sales":0.009,"net_price":1.89},{"key":"ZYN|YTD|International Distributor","brand":"ZYN","period":"YTD","channel":"International Distributor","units":650,"net_sales":1275.0,"orders":3,"stores":1,"share_units":0.0012,"share_sales":0.0014,"net_price":1.96},{"key":"TEREA|Q1|Trade App","brand":"TEREA","period":"Q1","channel":"Trade App","units":159668,"net_sales":784766.5,"orders":4832,"stores":1363,"share_units":0.2399,"share_sales":0.2661,"net_price":4.91},{"key":"TEREA|Q1|Vape Retailer","brand":"TEREA","period":"Q1","channel":"Vape Retailer","units":6620,"net_sales":31869.02,"orders":177,"stores":48,"share_units":0.0099,"share_sales":0.0108,"net_price":4.81},{"key":"TEREA|Q1|Sub Distro","brand":"TEREA","period":"Q1","channel":"Sub Distro","units":446000,"net_sales":1874476.46,"orders":117,"stores":2,"share_units":0.6702,"share_sales":0.6357,"net_price":4.2},{"key":"TEREA|Q1|FMCG Wholesaler","brand":"TEREA","period":"Q1","channel":"FMCG Wholesaler","units":53160,"net_sales":257549.3,"orders":21,"stores":8,"share_units":0.0799,"share_sales":0.0873,"net_price":4.84},{"key":"TEREA|Q2|Trade App","brand":"TEREA","period":"Q2","channel":"Trade App","units":191331,"net_sales":940130.81,"orders":5888,"stores":1509,"share_units":0.2752,"share_sales":0.3024,"net_price":4.91},{"key":"TEREA|Q2|Vape Retailer","brand":"TEREA","period":"Q2","channel":"Vape Retailer","units":14204,"net_sales":66665.85,"orders":294,"stores":89,"share_units":0.0204,"share_sales":0.0214,"net_price":4.69},{"key":"TEREA|Q2|Sub Distro","brand":"TEREA","period":"Q2","channel":"Sub Distro","units":383810,"net_sales":1614750.5,"orders":108,"stores":3,"share_units":0.5521,"share_sales":0.5194,"net_price":4.21},{"key":"TEREA|Q2|FMCG Wholesaler","brand":"TEREA","period":"Q2","channel":"FMCG Wholesaler","units":105790,"net_sales":487300.0,"orders":44,"stores":9,"share_units":0.1522,"share_sales":0.1567,"net_price":4.61},{"key":"TEREA|Q3|Trade App","brand":"TEREA","period":"Q3","channel":"Trade App","units":212928,"net_sales":1036963.0,"orders":5799,"stores":1513,"share_units":0.1919,"share_sales":0.2087,"net_price":4.87},{"key":"TEREA|Q3|Vape Retailer","brand":"TEREA","period":"Q3","channel":"Vape Retailer","units":15937,"net_sales":74773.06,"orders":348,"stores":76,"share_units":0.0144,"share_sales":0.0151,"net_price":4.69},{"key":"TEREA|Q3|Sub Distro","brand":"TEREA","period":"Q3","channel":"Sub Distro","units":766860,"net_sales":3325709.37,"orders":153,"stores":4,"share_units":0.6911,"share_sales":0.6695,"net_price":4.34},{"key":"TEREA|Q3|FMCG Wholesaler","brand":"TEREA","period":"Q3","channel":"FMCG Wholesaler","units":113960,"net_sales":530205.9,"orders":43,"stores":9,"share_units":0.1027,"share_sales":0.1067,"net_price":4.65},{"key":"TEREA|Q4|Trade App","brand":"TEREA","period":"Q4","channel":"Trade App","units":140922,"net_sales":742003.05,"orders":4226,"stores":1411,"share_units":0.237,"share_sales":0.2676,"net_price":5.27},{"key":"TEREA|Q4|Vape Retailer","brand":"TEREA","period":"Q4","channel":"Vape Retailer","units":8538,"net_sales":43391.73,"orders":221,"stores":76,"share_units":0.0144,"share_sales":0.0156,"net_price":5.08},{"key":"TEREA|Q4|Sub Distro","brand":"TEREA","period":"Q4","channel":"Sub Distro","units":426250,"net_sales":1890014.5,"orders":75,"stores":4,"share_units":0.7169,"share_sales":0.6816,"net_price":4.43},{"key":"TEREA|Q4|FMCG Wholesaler","brand":"TEREA","period":"Q4","channel":"FMCG Wholesaler","units":18900,"net_sales":97492.5,"orders":17,"stores":7,"share_units":0.0318,"share_sales":0.0352,"net_price":5.16},{"key":"TEREA|YTD|Trade App","brand":"TEREA","period":"YTD","channel":"Trade App","units":704849,"net_sales":3503863.36,"orders":20745,"stores":2542,"share_units":0.23,"share_sales":0.2539,"net_price":4.97},{"key":"TEREA|YTD|Vape Retailer","brand":"TEREA","period":"YTD","channel":"Vape Retailer","units":45299,"net_sales":216699.66,"orders":1040,"stores":136,"share_units":0.0148,"share_sales":0.0157,"net_price":4.78},{"key":"TEREA|YTD|Sub Distro","brand":"TEREA","period":"YTD","channel":"Sub Distro","units":2022920,"net_sales":8704950.83,"orders":453,"stores":5,"share_units":0.66,"share_sales":0.6309,"net_price":4.3},{"key":"TEREA|YTD|FMCG Wholesaler","brand":"TEREA","period":"YTD","channel":"FMCG Wholesaler","units":291810,"net_sales":1372547.7,"orders":125,"stores":10,"share_units":0.0952,"share_sales":0.0995,"net_price":4.7}],"monthly":[{"key":"ZYN|2026-01|Trade App","brand":"ZYN","month":"2026-01","quarter":"Q1","channel":"Trade App","units":7110,"net_sales":10729.63,"orders":506,"partial":false},{"key":"ZYN|2026-01|Vape Retailer","brand":"ZYN","month":"2026-01","quarter":"Q1","channel":"Vape Retailer","units":8366,"net_sales":11404.5,"orders":110,"partial":false},{"key":"ZYN|2026-01|Sub Distro","brand":"ZYN","month":"2026-01","quarter":"Q1","channel":"Sub Distro","units":11473,"net_sales":13335.9,"orders":7,"partial":false},{"key":"ZYN|2026-01|FMCG Wholesaler","brand":"ZYN","month":"2026-01","quarter":"Q1","channel":"FMCG Wholesaler","units":1350,"net_sales":1624.5,"orders":2,"partial":false},{"key":"ZYN|2026-01|International Distributor","brand":"ZYN","month":"2026-01","quarter":"Q1","channel":"International Distributor","units":0,"net_sales":0.0,"orders":0,"partial":false},{"key":"ZYN|2026-02|Trade App","brand":"ZYN","month":"2026-02","quarter":"Q1","channel":"Trade App","units":5645,"net_sales":8441.99,"orders":434,"partial":false},{"key":"ZYN|2026-02|Vape Retailer","brand":"ZYN","month":"2026-02","quarter":"Q1","channel":"Vape Retailer","units":6042,"net_sales":8446.5,"orders":112,"partial":false},{"key":"ZYN|2026-02|Sub Distro","brand":"ZYN","month":"2026-02","quarter":"Q1","channel":"Sub Distro","units":6720,"net_sales":8232.0,"orders":5,"partial":false},{"key":"ZYN|2026-02|FMCG Wholesaler","brand":"ZYN","month":"2026-02","quarter":"Q1","channel":"FMCG Wholesaler","units":0,"net_sales":0.0,"orders":0,"partial":false},{"key":"ZYN|2026-02|International Distributor","brand":"ZYN","month":"2026-02","quarter":"Q1","channel":"International Distributor","units":0,"net_sales":0.0,"orders":0,"partial":false},{"key":"ZYN|2026-03|Trade App","brand":"ZYN","month":"2026-03","quarter":"Q1","channel":"Trade App","units":8400,"net_sales":11588.28,"orders":608,"partial":false},{"key":"ZYN|2026-03|Vape Retailer","brand":"ZYN","month":"2026-03","quarter":"Q1","channel":"Vape Retailer","units":5208,"net_sales":7289.74,"orders":145,"partial":false},{"key":"ZYN|2026-03|Sub Distro","brand":"ZYN","month":"2026-03","quarter":"Q1","channel":"Sub Distro","units":8980,"net_sales":9150.0,"orders":6,"partial":false},{"key":"ZYN|2026-03|FMCG Wholesaler","brand":"ZYN","month":"2026-03","quarter":"Q1","channel":"FMCG Wholesaler","units":20,"net_sales":26.2,"orders":1,"partial":false},{"key":"ZYN|2026-03|International Distributor","brand":"ZYN","month":"2026-03","quarter":"Q1","channel":"International Distributor","units":400,"net_sales":600.0,"orders":1,"partial":false},{"key":"ZYN|2026-04|Trade App","brand":"ZYN","month":"2026-04","quarter":"Q2","channel":"Trade App","units":9780,"net_sales":11426.74,"orders":605,"partial":false},{"key":"ZYN|2026-04|Vape Retailer","brand":"ZYN","month":"2026-04","quarter":"Q2","channel":"Vape Retailer","units":6581,"net_sales":8740.33,"orders":104,"partial":false},{"key":"ZYN|2026-04|Sub Distro","brand":"ZYN","month":"2026-04","quarter":"Q2","channel":"Sub Distro","units":640,"net_sales":806.4,"orders":4,"partial":false},{"key":"ZYN|2026-04|FMCG Wholesaler","brand":"ZYN","month":"2026-04","quarter":"Q2","channel":"FMCG Wholesaler","units":0,"net_sales":0.0,"orders":0,"partial":false},{"key":"ZYN|2026-04|International Distributor","brand":"ZYN","month":"2026-04","quarter":"Q2","channel":"International Distributor","units":0,"net_sales":0.0,"orders":0,"partial":false},{"key":"ZYN|2026-05|Trade App","brand":"ZYN","month":"2026-05","quarter":"Q2","channel":"Trade App","units":11170,"net_sales":15074.78,"orders":633,"partial":false},{"key":"ZYN|2026-05|Vape Retailer","brand":"ZYN","month":"2026-05","quarter":"Q2","channel":"Vape Retailer","units":4442,"net_sales":6159.13,"orders":97,"partial":false},{"key":"ZYN|2026-05|Sub Distro","brand":"ZYN","month":"2026-05","quarter":"Q2","channel":"Sub Distro","units":9090,"net_sales":14499.0,"orders":9,"partial":false},{"key":"ZYN|2026-05|FMCG Wholesaler","brand":"ZYN","month":"2026-05","quarter":"Q2","channel":"FMCG Wholesaler","units":0,"net_sales":0.0,"orders":0,"partial":false},{"key":"ZYN|2026-05|International Distributor","brand":"ZYN","month":"2026-05","quarter":"Q2","channel":"International Distributor","units":0,"net_sales":0.0,"orders":0,"partial":false},{"key":"ZYN|2026-06|Trade App","brand":"ZYN","month":"2026-06","quarter":"Q2","channel":"Trade App","units":9995,"net_sales":14853.61,"orders":623,"partial":false},{"key":"ZYN|2026-06|Vape Retailer","brand":"ZYN","month":"2026-06","quarter":"Q2","channel":"Vape Retailer","units":5511,"net_sales":7608.12,"orders":113,"partial":false},{"key":"ZYN|2026-06|Sub Distro","brand":"ZYN","month":"2026-06","quarter":"Q2","channel":"Sub Distro","units":114650,"net_sales":119379.0,"orders":12,"partial":false},{"key":"ZYN|2026-06|FMCG Wholesaler","brand":"ZYN","month":"2026-06","quarter":"Q2","channel":"FMCG Wholesaler","units":0,"net_sales":0.0,"orders":0,"partial":false},{"key":"ZYN|2026-06|International Distributor","brand":"ZYN","month":"2026-06","quarter":"Q2","channel":"International Distributor","units":0,"net_sales":0.0,"orders":0,"partial":false},{"key":"ZYN|2026-07|Trade App","brand":"ZYN","month":"2026-07","quarter":"Q3","channel":"Trade App","units":9390,"net_sales":22270.24,"orders":635,"partial":false},{"key":"ZYN|2026-07|Vape Retailer","brand":"ZYN","month":"2026-07","quarter":"Q3","channel":"Vape Retailer","units":4711,"net_sales":8344.79,"orders":113,"partial":false},{"key":"ZYN|2026-07|Sub Distro","brand":"ZYN","month":"2026-07","quarter":"Q3","channel":"Sub Distro","units":9780,"net_sales":19111.0,"orders":7,"partial":false},{"key":"ZYN|2026-07|FMCG Wholesaler","brand":"ZYN","month":"2026-07","quarter":"Q3","channel":"FMCG Wholesaler","units":0,"net_sales":0.0,"orders":0,"partial":false},{"key":"ZYN|2026-07|International Distributor","brand":"ZYN","month":"2026-07","quarter":"Q3","channel":"International Distributor","units":0,"net_sales":0.0,"orders":0,"partial":false},{"key":"ZYN|2026-08|Trade App","brand":"ZYN","month":"2026-08","quarter":"Q3","channel":"Trade App","units":35650,"net_sales":126782.26,"orders":2071,"partial":false},{"key":"ZYN|2026-08|Vape Retailer","brand":"ZYN","month":"2026-08","quarter":"Q3","channel":"Vape Retailer","units":5738,"net_sales":15461.73,"orders":130,"partial":false},{"key":"ZYN|2026-08|Sub Distro","brand":"ZYN","month":"2026-08","quarter":"Q3","channel":"Sub Distro","units":55930,"net_sales":87483.0,"orders":17,"partial":false},{"key":"ZYN|2026-08|FMCG Wholesaler","brand":"ZYN","month":"2026-08","quarter":"Q3","channel":"FMCG Wholesaler","units":0,"net_sales":0.0,"orders":0,"partial":false},{"key":"ZYN|2026-08|International Distributor","brand":"ZYN","month":"2026-08","quarter":"Q3","channel":"International Distributor","units":50,"net_sales":135.0,"orders":1,"partial":false},{"key":"ZYN|2026-09|Trade App","brand":"ZYN","month":"2026-09","quarter":"Q3","channel":"Trade App","units":13515,"net_sales":37582.3,"orders":967,"partial":false},{"key":"ZYN|2026-09|Vape Retailer","brand":"ZYN","month":"2026-09","quarter":"Q3","channel":"Vape Retailer","units":3955,"net_sales":10424.7,"orders":125,"partial":false},{"key":"ZYN|2026-09|Sub Distro","brand":"ZYN","month":"2026-09","quarter":"Q3","channel":"Sub Distro","units":18800,"net_sales":30168.0,"orders":5,"partial":false},{"key":"ZYN|2026-09|FMCG Wholesaler","brand":"ZYN","month":"2026-09","quarter":"Q3","channel":"FMCG Wholesaler","units":0,"net_sales":0.0,"orders":0,"partial":false},{"key":"ZYN|2026-09|International Distributor","brand":"ZYN","month":"2026-09","quarter":"Q3","channel":"International Distributor","units":0,"net_sales":0.0,"orders":0,"partial":false},{"key":"ZYN|2026-10|Trade App","brand":"ZYN","month":"2026-10","quarter":"Q4","channel":"Trade App","units":16925,"net_sales":46907.55,"orders":1141,"partial":false},{"key":"ZYN|2026-10|Vape Retailer","brand":"ZYN","month":"2026-10","quarter":"Q4","channel":"Vape Retailer","units":5739,"net_sales":15415.94,"orders":130,"partial":false},{"key":"ZYN|2026-10|Sub Distro","brand":"ZYN","month":"2026-10","quarter":"Q4","channel":"Sub Distro","units":65820,"net_sales":111561.0,"orders":19,"partial":false},{"key":"ZYN|2026-10|FMCG Wholesaler","brand":"ZYN","month":"2026-10","quarter":"Q4","channel":"FMCG Wholesaler","units":0,"net_sales":0.0,"orders":0,"partial":false},{"key":"ZYN|2026-10|International Distributor","brand":"ZYN","month":"2026-10","quarter":"Q4","channel":"International Distributor","units":200,"net_sales":540.0,"orders":1,"partial":false},{"key":"ZYN|2026-11|Trade App","brand":"ZYN","month":"2026-11","quarter":"Q4","channel":"Trade App","units":17862,"net_sales":49856.06,"orders":1300,"partial":false},{"key":"ZYN|2026-11|Vape Retailer","brand":"ZYN","month":"2026-11","quarter":"Q4","channel":"Vape Retailer","units":1961,"net_sales":5215.66,"orders":105,"partial":false},{"key":"ZYN|2026-11|Sub Distro","brand":"ZYN","month":"2026-11","quarter":"Q4","channel":"Sub Distro","units":19840,"net_sales":37627.5,"orders":8,"partial":false},{"key":"ZYN|2026-11|FMCG Wholesaler","brand":"ZYN","month":"2026-11","quarter":"Q4","channel":"FMCG Wholesaler","units":3080,"net_sales":6776.0,"orders":1,"partial":false},{"key":"ZYN|2026-11|International Distributor","brand":"ZYN","month":"2026-11","quarter":"Q4","channel":"International Distributor","units":0,"net_sales":0.0,"orders":0,"partial":false},{"key":"ZYN|2026-12|Trade App","brand":"ZYN","month":"2026-12","quarter":"Q4","channel":"Trade App","units":3030,"net_sales":9082.26,"orders":226,"partial":true},{"key":"ZYN|2026-12|Vape Retailer","brand":"ZYN","month":"2026-12","quarter":"Q4","channel":"Vape Retailer","units":358,"net_sales":966.6,"orders":16,"partial":true},{"key":"ZYN|2026-12|Sub Distro","brand":"ZYN","month":"2026-12","quarter":"Q4","channel":"Sub Distro","units":40,"net_sales":108.0,"orders":1,"partial":true},{"key":"ZYN|2026-12|FMCG Wholesaler","brand":"ZYN","month":"2026-12","quarter":"Q4","channel":"FMCG Wholesaler","units":0,"net_sales":0.0,"orders":0,"partial":true},{"key":"ZYN|2026-12|International Distributor","brand":"ZYN","month":"2026-12","quarter":"Q4","channel":"International Distributor","units":0,"net_sales":0.0,"orders":0,"partial":true},{"key":"TEREA|2026-01|Trade App","brand":"TEREA","month":"2026-01","quarter":"Q1","channel":"Trade App","units":44514,"net_sales":219320.44,"orders":1310,"partial":false},{"key":"TEREA|2026-01|Vape Retailer","brand":"TEREA","month":"2026-01","quarter":"Q1","channel":"Vape Retailer","units":1765,"net_sales":8558.88,"orders":48,"partial":false},{"key":"TEREA|2026-01|Sub Distro","brand":"TEREA","month":"2026-01","quarter":"Q1","channel":"Sub Distro","units":247400,"net_sales":1039481.87,"orders":38,"partial":false},{"key":"TEREA|2026-01|FMCG Wholesaler","brand":"TEREA","month":"2026-01","quarter":"Q1","channel":"FMCG Wholesaler","units":3700,"net_sales":16885.0,"orders":2,"partial":false},{"key":"TEREA|2026-02|Trade App","brand":"TEREA","month":"2026-02","quarter":"Q1","channel":"Trade App","units":48677,"net_sales":238846.08,"orders":1507,"partial":false},{"key":"TEREA|2026-02|Vape Retailer","brand":"TEREA","month":"2026-02","quarter":"Q1","channel":"Vape Retailer","units":2037,"net_sales":9871.55,"orders":48,"partial":false},{"key":"TEREA|2026-02|Sub Distro","brand":"TEREA","month":"2026-02","quarter":"Q1","channel":"Sub Distro","units":89850,"net_sales":377810.43,"orders":34,"partial":false},{"key":"TEREA|2026-02|FMCG Wholesaler","brand":"TEREA","month":"2026-02","quarter":"Q1","channel":"FMCG Wholesaler","units":23200,"net_sales":119936.0,"orders":7,"partial":false},{"key":"TEREA|2026-03|Trade App","brand":"TEREA","month":"2026-03","quarter":"Q1","channel":"Trade App","units":66477,"net_sales":326599.98,"orders":2015,"partial":false},{"key":"TEREA|2026-03|Vape Retailer","brand":"TEREA","month":"2026-03","quarter":"Q1","channel":"Vape Retailer","units":2818,"net_sales":13438.59,"orders":81,"partial":false},{"key":"TEREA|2026-03|Sub Distro","brand":"TEREA","month":"2026-03","quarter":"Q1","channel":"Sub Distro","units":108750,"net_sales":457184.16,"orders":45,"partial":false},{"key":"TEREA|2026-03|FMCG Wholesaler","brand":"TEREA","month":"2026-03","quarter":"Q1","channel":"FMCG Wholesaler","units":26260,"net_sales":120728.3,"orders":12,"partial":false},{"key":"TEREA|2026-04|Trade App","brand":"TEREA","month":"2026-04","quarter":"Q2","channel":"Trade App","units":60079,"net_sales":298337.03,"orders":1899,"partial":false},{"key":"TEREA|2026-04|Vape Retailer","brand":"TEREA","month":"2026-04","quarter":"Q2","channel":"Vape Retailer","units":4237,"net_sales":19907.07,"orders":108,"partial":false},{"key":"TEREA|2026-04|Sub Distro","brand":"TEREA","month":"2026-04","quarter":"Q2","channel":"Sub Distro","units":105650,"net_sales":444132.5,"orders":27,"partial":false},{"key":"TEREA|2026-04|FMCG Wholesaler","brand":"TEREA","month":"2026-04","quarter":"Q2","channel":"FMCG Wholesaler","units":44630,"net_sales":205449.7,"orders":19,"partial":false},{"key":"TEREA|2026-05|Trade App","brand":"TEREA","month":"2026-05","quarter":"Q2","channel":"Trade App","units":63566,"net_sales":310986.04,"orders":1909,"partial":false},{"key":"TEREA|2026-05|Vape Retailer","brand":"TEREA","month":"2026-05","quarter":"Q2","channel":"Vape Retailer","units":4777,"net_sales":22485.92,"orders":95,"partial":false},{"key":"TEREA|2026-05|Sub Distro","brand":"TEREA","month":"2026-05","quarter":"Q2","channel":"Sub Distro","units":139520,"net_sales":587746.0,"orders":44,"partial":false},{"key":"TEREA|2026-05|FMCG Wholesaler","brand":"TEREA","month":"2026-05","quarter":"Q2","channel":"FMCG Wholesaler","units":29510,"net_sales":135831.3,"orders":13,"partial":false},{"key":"TEREA|2026-06|Trade App","brand":"TEREA","month":"2026-06","quarter":"Q2","channel":"Trade App","units":67686,"net_sales":330807.74,"orders":2080,"partial":false},{"key":"TEREA|2026-06|Vape Retailer","brand":"TEREA","month":"2026-06","quarter":"Q2","channel":"Vape Retailer","units":5190,"net_sales":24272.86,"orders":91,"partial":false},{"key":"TEREA|2026-06|Sub Distro","brand":"TEREA","month":"2026-06","quarter":"Q2","channel":"Sub Distro","units":138640,"net_sales":582872.0,"orders":37,"partial":false},{"key":"TEREA|2026-06|FMCG Wholesaler","brand":"TEREA","month":"2026-06","quarter":"Q2","channel":"FMCG Wholesaler","units":31650,"net_sales":146019.0,"orders":12,"partial":false},{"key":"TEREA|2026-07|Trade App","brand":"TEREA","month":"2026-07","quarter":"Q3","channel":"Trade App","units":61275,"net_sales":298873.08,"orders":1933,"partial":false},{"key":"TEREA|2026-07|Vape Retailer","brand":"TEREA","month":"2026-07","quarter":"Q3","channel":"Vape Retailer","units":5067,"net_sales":23883.13,"orders":112,"partial":false},{"key":"TEREA|2026-07|Sub Distro","brand":"TEREA","month":"2026-07","quarter":"Q3","channel":"Sub Distro","units":100480,"net_sales":426316.5,"orders":35,"partial":false},{"key":"TEREA|2026-07|FMCG Wholesaler","brand":"TEREA","month":"2026-07","quarter":"Q3","channel":"FMCG Wholesaler","units":41040,"net_sales":188832.6,"orders":19,"partial":false},{"key":"TEREA|2026-08|Trade App","brand":"TEREA","month":"2026-08","quarter":"Q3","channel":"Trade App","units":55476,"net_sales":270256.61,"orders":1779,"partial":false},{"key":"TEREA|2026-08|Vape Retailer","brand":"TEREA","month":"2026-08","quarter":"Q3","channel":"Vape Retailer","units":4957,"net_sales":23264.75,"orders":103,"partial":false},{"key":"TEREA|2026-08|Sub Distro","brand":"TEREA","month":"2026-08","quarter":"Q3","channel":"Sub Distro","units":238460,"net_sales":1035133.13,"orders":55,"partial":false},{"key":"TEREA|2026-08|FMCG Wholesaler","brand":"TEREA","month":"2026-08","quarter":"Q3","channel":"FMCG Wholesaler","units":23220,"net_sales":106480.8,"orders":16,"partial":false},{"key":"TEREA|2026-09|Trade App","brand":"TEREA","month":"2026-09","quarter":"Q3","channel":"Trade App","units":96177,"net_sales":467833.31,"orders":2087,"partial":false},{"key":"TEREA|2026-09|Vape Retailer","brand":"TEREA","month":"2026-09","quarter":"Q3","channel":"Vape Retailer","units":5913,"net_sales":27625.18,"orders":133,"partial":false},{"key":"TEREA|2026-09|Sub Distro","brand":"TEREA","month":"2026-09","quarter":"Q3","channel":"Sub Distro","units":427920,"net_sales":1864259.74,"orders":63,"partial":false},{"key":"TEREA|2026-09|FMCG Wholesaler","brand":"TEREA","month":"2026-09","quarter":"Q3","channel":"FMCG Wholesaler","units":49700,"net_sales":234892.5,"orders":8,"partial":false},{"key":"TEREA|2026-10|Trade App","brand":"TEREA","month":"2026-10","quarter":"Q4","channel":"Trade App","units":59912,"net_sales":313921.29,"orders":1732,"partial":false},{"key":"TEREA|2026-10|Vape Retailer","brand":"TEREA","month":"2026-10","quarter":"Q4","channel":"Vape Retailer","units":4092,"net_sales":20581.36,"orders":88,"partial":false},{"key":"TEREA|2026-10|Sub Distro","brand":"TEREA","month":"2026-10","quarter":"Q4","channel":"Sub Distro","units":290450,"net_sales":1274929.5,"orders":37,"partial":false},{"key":"TEREA|2026-10|FMCG Wholesaler","brand":"TEREA","month":"2026-10","quarter":"Q4","channel":"FMCG Wholesaler","units":2750,"net_sales":13512.5,"orders":5,"partial":false},{"key":"TEREA|2026-11|Trade App","brand":"TEREA","month":"2026-11","quarter":"Q4","channel":"Trade App","units":66970,"net_sales":354397.64,"orders":2104,"partial":false},{"key":"TEREA|2026-11|Vape Retailer","brand":"TEREA","month":"2026-11","quarter":"Q4","channel":"Vape Retailer","units":3909,"net_sales":20098.6,"orders":113,"partial":false},{"key":"TEREA|2026-11|Sub Distro","brand":"TEREA","month":"2026-11","quarter":"Q4","channel":"Sub Distro","units":110800,"net_sales":502585.0,"orders":30,"partial":false},{"key":"TEREA|2026-11|FMCG Wholesaler","brand":"TEREA","month":"2026-11","quarter":"Q4","channel":"FMCG Wholesaler","units":6860,"net_sales":35672.0,"orders":7,"partial":false},{"key":"TEREA|2026-12|Trade App","brand":"TEREA","month":"2026-12","quarter":"Q4","channel":"Trade App","units":14040,"net_sales":73684.12,"orders":390,"partial":true},{"key":"TEREA|2026-12|Vape Retailer","brand":"TEREA","month":"2026-12","quarter":"Q4","channel":"Vape Retailer","units":537,"net_sales":2711.77,"orders":20,"partial":true},{"key":"TEREA|2026-12|Sub Distro","brand":"TEREA","month":"2026-12","quarter":"Q4","channel":"Sub Distro","units":25000,"net_sales":112500.0,"orders":8,"partial":true},{"key":"TEREA|2026-12|FMCG Wholesaler","brand":"TEREA","month":"2026-12","quarter":"Q4","channel":"FMCG Wholesaler","units":9290,"net_sales":48308.0,"orders":5,"partial":true}],"skus":[{"key":"ZYN|Cool Mint X Strong · 11mg","brand":"ZYN","rank":1,"product":"Cool Mint X Strong · 11mg","segment":"11mg","q1":3624,"q2":15764,"q3":18338,"q4":11579,"ytd_units":49305,"ytd_sales":97651.09,"share":0.0923,"launched_2026":false},{"key":"ZYN|Black Cherry Mini · 6mg","brand":"ZYN","rank":2,"product":"Black Cherry Mini · 6mg","segment":"6mg","q1":6384,"q2":16013,"q3":5359,"q4":10182,"ytd_units":37938,"ytd_sales":56667.69,"share":0.0711,"launched_2026":false},{"key":"ZYN|Black Cherry · 11mg","brand":"ZYN","rank":3,"product":"Black Cherry · 11mg","segment":"11mg","q1":2974,"q2":14984,"q3":6549,"q4":6326,"ytd_units":30833,"ytd_sales":44421.52,"share":0.0577,"launched_2026":false},{"key":"ZYN|Blackcurrant Frost · 13.5mg","brand":"ZYN","rank":4,"product":"Blackcurrant Frost · 13.5mg","segment":"12.5mg+","q1":3258,"q2":8685,"q3":11723,"q4":6043,"ytd_units":29709,"ytd_sales":67035.26,"share":0.0556,"launched_2026":false},{"key":"ZYN|Watermelon Mint · 11mg","brand":"ZYN","rank":5,"product":"Watermelon Mint · 11mg","segment":"11mg","q1":0,"q2":0,"q3":25297,"q4":2439,"ytd_units":27736,"ytd_sales":47057.45,"share":0.0519,"launched_2026":true},{"key":"ZYN|Black Cherry Mini · 3mg","brand":"ZYN","rank":6,"product":"Black Cherry Mini · 3mg","segment":"1.5–3mg","q1":3828,"q2":10308,"q3":4942,"q4":5389,"ytd_units":24467,"ytd_sales":38487.61,"share":0.0458,"launched_2026":false},{"key":"ZYN|Cool Mint · 9mg","brand":"ZYN","rank":7,"product":"Cool Mint · 9mg","segment":"9–9.5mg","q1":4692,"q2":7347,"q3":5400,"q4":5345,"ytd_units":22784,"ytd_sales":38269.67,"share":0.0427,"launched_2026":false},{"key":"ZYN|Spearmint · 11mg","brand":"ZYN","rank":8,"product":"Spearmint · 11mg","segment":"11mg","q1":1948,"q2":8739,"q3":4975,"q4":6697,"ytd_units":22359,"ytd_sales":35942.32,"share":0.0419,"launched_2026":false},{"key":"ZYN|Menthol Ice · 16.5mg","brand":"ZYN","rank":9,"product":"Menthol Ice · 16.5mg","segment":"12.5mg+","q1":125,"q2":3450,"q3":12659,"q4":5424,"ytd_units":21658,"ytd_sales":56285.19,"share":0.0406,"launched_2026":true},{"key":"ZYN|Blueberry Mint · 11mg","brand":"ZYN","rank":10,"product":"Blueberry Mint · 11mg","segment":"11mg","q1":115,"q2":12095,"q3":4700,"q4":3870,"ytd_units":20780,"ytd_sales":30348.13,"share":0.0389,"launched_2026":true},{"key":"ZYN|Cool Mint Mini Strong · 6mg","brand":"ZYN","rank":11,"product":"Cool Mint Mini Strong · 6mg","segment":"6mg","q1":1743,"q2":1025,"q3":10425,"q4":6720,"ytd_units":19913,"ytd_sales":45471.43,"share":0.0373,"launched_2026":false},{"key":"ZYN|Cool Mint Mini · 6mg","brand":"ZYN","rank":12,"product":"Cool Mint Mini · 6mg","segment":"6mg","q1":2184,"q2":9352,"q3":2758,"q4":5141,"ytd_units":19435,"ytd_sales":35242.01,"share":0.0364,"launched_2026":false},{"key":"ZYN|Spearmint Mini · 6mg","brand":"ZYN","rank":13,"product":"Spearmint Mini · 6mg","segment":"6mg","q1":2234,"q2":7059,"q3":3751,"q4":5834,"ytd_units":18878,"ytd_sales":30952.4,"share":0.0354,"launched_2026":false},{"key":"ZYN|Cool Mint Mini · 3mg","brand":"ZYN","rank":14,"product":"Cool Mint Mini · 3mg","segment":"1.5–3mg","q1":2392,"q2":7794,"q3":2497,"q4":6060,"ytd_units":18743,"ytd_sales":30234.48,"share":0.0351,"launched_2026":false},{"key":"ZYN|Menthol Ice · 13.5mg","brand":"ZYN","rank":15,"product":"Menthol Ice · 13.5mg","segment":"12.5mg+","q1":2887,"q2":3970,"q3":4095,"q4":5605,"ytd_units":16557,"ytd_sales":30276.9,"share":0.031,"launched_2026":false},{"key":"ZYN|Guava Spice X Strong · 11mg","brand":"ZYN","rank":16,"product":"Guava Spice X Strong · 11mg","segment":"11mg","q1":2533,"q2":8265,"q3":3313,"q4":815,"ytd_units":14926,"ytd_sales":20861.17,"share":0.028,"launched_2026":false},{"key":"ZYN|Citrus · 11mg","brand":"ZYN","rank":17,"product":"Citrus · 11mg","segment":"11mg","q1":2382,"q2":8343,"q3":2624,"q4":499,"ytd_units":13848,"ytd_sales":18515.93,"share":0.0259,"launched_2026":false},{"key":"ZYN|Citrus Mini · 6mg","brand":"ZYN","rank":18,"product":"Citrus Mini · 6mg","segment":"6mg","q1":2495,"q2":1517,"q3":2380,"q4":6243,"ytd_units":12635,"ytd_sales":24521.22,"share":0.0237,"launched_2026":false},{"key":"ZYN|Coffee Mini · 6mg","brand":"ZYN","rank":19,"product":"Coffee Mini · 6mg","segment":"6mg","q1":2725,"q2":1082,"q3":4120,"q4":3695,"ytd_units":11622,"ytd_sales":19352.15,"share":0.0218,"launched_2026":false},{"key":"ZYN|Spearmint Mini Medium · 3mg","brand":"ZYN","rank":20,"product":"Spearmint Mini Medium · 3mg","segment":"1.5–3mg","q1":2319,"q2":1200,"q3":3502,"q4":4512,"ytd_units":11533,"ytd_sales":20497.46,"share":0.0216,"launched_2026":false},{"key":"ZYN|Red Fruits · 9mg","brand":"ZYN","rank":21,"product":"Red Fruits · 9mg","segment":"9–9.5mg","q1":2599,"q2":3333,"q3":3934,"q4":1142,"ytd_units":11008,"ytd_sales":18634.8,"share":0.0206,"launched_2026":false},{"key":"ZYN|Spearmint Mini X-Low · 1.5mg","brand":"ZYN","rank":22,"product":"Spearmint Mini X-Low · 1.5mg","segment":"1.5–3mg","q1":1377,"q2":2392,"q3":3498,"q4":3429,"ytd_units":10696,"ytd_sales":19894.77,"share":0.02,"launched_2026":false},{"key":"ZYN|Citrus Mini Medium · 3mg","brand":"ZYN","rank":23,"product":"Citrus Mini Medium · 3mg","segment":"1.5–3mg","q1":1774,"q2":3084,"q3":1811,"q4":2233,"ytd_units":8902,"ytd_sales":12951.05,"share":0.0167,"launched_2026":false},{"key":"ZYN|Coffee · 11mg","brand":"ZYN","rank":24,"product":"Coffee · 11mg","segment":"11mg","q1":1310,"q2":4442,"q3":1645,"q4":457,"ytd_units":7854,"ytd_sales":10212.82,"share":0.0147,"launched_2026":false},{"key":"ZYN|Cool Mint X-Low · 1.5mg","brand":"ZYN","rank":25,"product":"Cool Mint X-Low · 1.5mg","segment":"1.5–3mg","q1":1016,"q2":1318,"q3":2373,"q4":2986,"ytd_units":7693,"ytd_sales":14290.92,"share":0.0144,"launched_2026":false},{"key":"ZYN|Apple Mint Mini Medium · 3mg","brand":"ZYN","rank":26,"product":"Apple Mint Mini Medium · 3mg","segment":"1.5–3mg","q1":1633,"q2":4854,"q3":50,"q4":0,"ytd_units":6537,"ytd_sales":7133.48,"share":0.0122,"launched_2026":false},{"key":"ZYN|Apple Mint Mini · 6mg","brand":"ZYN","rank":27,"product":"Apple Mint Mini · 6mg","segment":"6mg","q1":2994,"q2":2708,"q3":720,"q4":0,"ytd_units":6422,"ytd_sales":7965.98,"share":0.012,"launched_2026":false},{"key":"ZYN|Black Cherry X-Low · 1.5mg","brand":"ZYN","rank":28,"product":"Black Cherry X-Low · 1.5mg","segment":"1.5–3mg","q1":1004,"q2":1060,"q3":1421,"q4":2180,"ytd_units":5665,"ytd_sales":10546.41,"share":0.0106,"launched_2026":false},{"key":"ZYN|Black Menthol · 16.5mg","brand":"ZYN","rank":29,"product":"Black Menthol · 16.5mg","segment":"12.5mg+","q1":0,"q2":0,"q3":0,"q4":4555,"ytd_units":4555,"ytd_sales":10651.9,"share":0.0085,"launched_2026":true},{"key":"ZYN|Icy Blackcurrant XX Strong · 12.5mg","brand":"ZYN","rank":30,"product":"Icy Blackcurrant XX Strong · 12.5mg","segment":"12.5mg+","q1":2940,"q2":1606,"q3":0,"q4":0,"ytd_units":4546,"ytd_sales":6429.55,"share":0.0085,"launched_2026":false},{"key":"ZYN|Watermelon Mint Mini · 6mg","brand":"ZYN","rank":31,"product":"Watermelon Mint Mini · 6mg","segment":"6mg","q1":0,"q2":0,"q3":0,"q4":3890,"ytd_units":3890,"ytd_sales":6536.3,"share":0.0073,"launched_2026":true},{"key":"ZYN|Watermelon Mint Mini · 3mg","brand":"ZYN","rank":32,"product":"Watermelon Mint Mini · 3mg","segment":"1.5–3mg","q1":0,"q2":0,"q3":0,"q4":3805,"ytd_units":3805,"ytd_sales":6326.0,"share":0.0071,"launched_2026":true},{"key":"ZYN|Blueberry Frost · 13.5mg","brand":"ZYN","rank":33,"product":"Blueberry Frost · 13.5mg","segment":"12.5mg+","q1":0,"q2":0,"q3":1460,"q4":1278,"ytd_units":2738,"ytd_sales":5449.59,"share":0.0051,"launched_2026":true},{"key":"ZYN|Red Berry Fizz X-Strong · 11mg","brand":"ZYN","rank":34,"product":"Red Berry Fizz X-Strong · 11mg","segment":"11mg","q1":0,"q2":0,"q3":1200,"q4":482,"ytd_units":1682,"ytd_sales":3115.22,"share":0.0032,"launched_2026":false},{"key":"ZYN|Icy Mint XX Strong · 12.5mg","brand":"ZYN","rank":35,"product":"Icy Mint XX Strong · 12.5mg","segment":"12.5mg+","q1":1212,"q2":70,"q3":0,"q4":0,"ytd_units":1282,"ytd_sales":1638.0,"share":0.0024,"launched_2026":false},{"key":"ZYN|Black Cherry Mini Medium · 3mg","brand":"ZYN","rank":36,"product":"Black Cherry Mini Medium · 3mg","segment":"1.5–3mg","q1":868,"q2":0,"q3":0,"q4":0,"ytd_units":868,"ytd_sales":1157.65,"share":0.0016,"launched_2026":false},{"key":"ZYN|Citrus Mini Strong · 6mg","brand":"ZYN","rank":37,"product":"Citrus Mini Strong · 6mg","segment":"6mg","q1":145,"q2":0,"q3":0,"q4":0,"ytd_units":145,"ytd_sales":210.42,"share":0.0003,"launched_2026":false},{"key":"TEREA|Turquoise","brand":"TEREA","rank":1,"product":"Turquoise","segment":"Original","q1":88809,"q2":94655,"q3":156471,"q4":90840,"ytd_units":430775,"ytd_sales":1938070.45,"share":0.1406,"launched_2026":false},{"key":"TEREA|Amber","brand":"TEREA","rank":2,"product":"Amber","segment":"Original","q1":80646,"q2":78913,"q3":152292,"q4":75793,"ytd_units":387644,"ytd_sales":1736399.79,"share":0.1265,"launched_2026":false},{"key":"TEREA|Blue","brand":"TEREA","rank":3,"product":"Blue","segment":"Original","q1":76972,"q2":78664,"q3":138089,"q4":72788,"ytd_units":366513,"ytd_sales":1648861.16,"share":0.1196,"launched_2026":false},{"key":"TEREA|Sienna","brand":"TEREA","rank":4,"product":"Sienna","segment":"Original","q1":73083,"q2":79210,"q3":137355,"q4":75950,"ytd_units":365598,"ytd_sales":1637053.83,"share":0.1193,"launched_2026":false},{"key":"TEREA|Russet","brand":"TEREA","rank":5,"product":"Russet","segment":"Original","q1":50800,"q2":50630,"q3":79960,"q4":45870,"ytd_units":227260,"ytd_sales":1019822.87,"share":0.0741,"launched_2026":false},{"key":"TEREA|Mauve Wave","brand":"TEREA","rank":6,"product":"Mauve Wave","segment":"Original","q1":50085,"q2":46878,"q3":81259,"q4":36184,"ytd_units":214406,"ytd_sales":959419.28,"share":0.07,"launched_2026":false},{"key":"TEREA|Yellow","brand":"TEREA","rank":7,"product":"Yellow","segment":"Original","q1":47380,"q2":46433,"q3":73125,"q4":41865,"ytd_units":208803,"ytd_sales":936449.92,"share":0.0681,"launched_2026":false},{"key":"TEREA|Green","brand":"TEREA","rank":8,"product":"Green","segment":"Original","q1":45775,"q2":43129,"q3":73826,"q4":35613,"ytd_units":198343,"ytd_sales":887521.29,"share":0.0647,"launched_2026":false},{"key":"TEREA|Silver","brand":"TEREA","rank":9,"product":"Silver","segment":"Original","q1":36022,"q2":33874,"q3":57550,"q4":33960,"ytd_units":161406,"ytd_sales":724180.71,"share":0.0527,"launched_2026":false},{"key":"TEREA|Teak","brand":"TEREA","rank":10,"product":"Teak","segment":"Original","q1":33977,"q2":35754,"q3":46300,"q4":25489,"ytd_units":141520,"ytd_sales":633027.79,"share":0.0462,"launched_2026":false},{"key":"TEREA|Twilight Pearl","brand":"TEREA","rank":11,"product":"Twilight Pearl","segment":"Pearl","q1":25285,"q2":32141,"q3":36783,"q4":17143,"ytd_units":111352,"ytd_sales":506391.68,"share":0.0363,"launched_2026":false},{"key":"TEREA|Amelia Pearl","brand":"TEREA","rank":12,"product":"Amelia Pearl","segment":"Pearl","q1":21373,"q2":29860,"q3":31584,"q4":16666,"ytd_units":99483,"ytd_sales":453079.43,"share":0.0325,"launched_2026":false},{"key":"TEREA|Starling Pearl","brand":"TEREA","rank":13,"product":"Starling Pearl","segment":"Pearl","q1":9540,"q2":14962,"q3":15563,"q4":10738,"ytd_units":50803,"ytd_sales":231180.33,"share":0.0166,"launched_2026":false},{"key":"TEREA|Abora Pearl","brand":"TEREA","rank":14,"product":"Abora Pearl","segment":"Pearl","q1":10555,"q2":14206,"q3":15603,"q4":8673,"ytd_units":49037,"ytd_sales":223149.97,"share":0.016,"launched_2026":false},{"key":"TEREA|Riviera Pearl","brand":"TEREA","rank":15,"product":"Riviera Pearl","segment":"Pearl","q1":6823,"q2":9881,"q3":6975,"q4":4148,"ytd_units":27827,"ytd_sales":126939.12,"share":0.0091,"launched_2026":false},{"key":"TEREA|Provence Pearl","brand":"TEREA","rank":16,"product":"Provence Pearl","segment":"Pearl","q1":8225,"q2":5844,"q3":6902,"q4":2873,"ytd_units":23844,"ytd_sales":109126.96,"share":0.0078,"launched_2026":false},{"key":"TEREA|IQOS TEREA Pearl Outer Bundle 2 [20 Units]","brand":"TEREA","rank":17,"product":"IQOS TEREA Pearl Outer Bundle 2 [20 Units]","segment":"Bundle","q1":52,"q2":42,"q3":24,"q4":8,"ytd_units":126,"ytd_sales":11692.5,"share":0.0,"launched_2026":false},{"key":"TEREA|IQOS TEREA Pearl Outer Bundle 1 [20 Units]","brand":"TEREA","rank":18,"product":"IQOS TEREA Pearl Outer Bundle 1 [20 Units]","segment":"Bundle","q1":46,"q2":47,"q3":24,"q4":9,"ytd_units":126,"ytd_sales":11690.78,"share":0.0,"launched_2026":false},{"key":"TEREA|Terea NCS Show Deal [80 Units]","brand":"TEREA","rank":19,"product":"Terea NCS Show Deal [80 Units]","segment":"Bundle","q1":0,"q2":12,"q3":0,"q4":0,"ytd_units":12,"ytd_sales":4003.69,"share":0.0,"launched_2026":true}],"scorecard":[{"key":"ZYN|units","brand":"ZYN","order":1,"metric":"Units (net items sold)","fmt":"int","q1":69714,"q2":171859,"q3":157519,"q4":134855,"ytd":533947},{"key":"ZYN|net_sales","brand":"ZYN","order":2,"metric":"Net sales","fmt":"gbp","q1":90869.24,"q2":198547.11,"q3":357763.02,"q4":284056.57,"ytd":931235.94},{"key":"ZYN|orders","brand":"ZYN","order":3,"metric":"Orders","fmt":"int","q1":1937,"q2":2200,"q3":4071,"q4":2948,"ytd":11156},{"key":"ZYN|stores","brand":"ZYN","order":4,"metric":"Total stores","fmt":"int","q1":894,"q2":972,"q3":2166,"q4":1397,"ytd":3217},{"key":"TEREA|units","brand":"TEREA","order":1,"metric":"Units (net items sold)","fmt":"int","q1":665448,"q2":695135,"q3":1109685,"q4":594610,"ytd":3064878},{"key":"TEREA|net_sales","brand":"TEREA","order":2,"metric":"Net sales","fmt":"gbp","q1":2948661.28,"q2":3108847.16,"q3":4967651.33,"q4":2772901.78,"ytd":13798061.55},{"key":"TEREA|orders","brand":"TEREA","order":3,"metric":"Orders","fmt":"int","q1":5147,"q2":6334,"q3":6343,"q4":4539,"ytd":22363},{"key":"TEREA|stores","brand":"TEREA","order":4,"metric":"Total stores","fmt":"int","q1":1421,"q2":1610,"q3":1602,"q4":1498,"ytd":2693}],"reorders":[{"key":"ZYN|1","brand":"ZYN","order":1,"orders_label":"1","stores":1416,"share_stores":0.4402,"orders":1416,"share_orders":0.1269},{"key":"ZYN|2","brand":"ZYN","order":2,"orders_label":"2","stores":627,"share_stores":0.1949,"orders":1254,"share_orders":0.1124},{"key":"ZYN|3","brand":"ZYN","order":3,"orders_label":"3","stores":329,"share_stores":0.1023,"orders":987,"share_orders":0.0885},{"key":"ZYN|4","brand":"ZYN","order":4,"orders_label":"4","stores":222,"share_stores":0.069,"orders":888,"share_orders":0.0796},{"key":"ZYN|5","brand":"ZYN","order":5,"orders_label":"5","stores":131,"share_stores":0.0407,"orders":655,"share_orders":0.0587},{"key":"ZYN|6","brand":"ZYN","order":6,"orders_label":"6","stores":91,"share_stores":0.0283,"orders":546,"share_orders":0.0489},{"key":"ZYN|7","brand":"ZYN","order":7,"orders_label":"7","stores":68,"share_stores":0.0211,"orders":476,"share_orders":0.0427},{"key":"ZYN|8","brand":"ZYN","order":8,"orders_label":"8","stores":52,"share_stores":0.0162,"orders":416,"share_orders":0.0373},{"key":"ZYN|9","brand":"ZYN","order":9,"orders_label":"9","stores":37,"share_stores":0.0115,"orders":333,"share_orders":0.0298},{"key":"ZYN|10","brand":"ZYN","order":10,"orders_label":"10","stores":38,"share_stores":0.0118,"orders":380,"share_orders":0.0341},{"key":"ZYN|11–15","brand":"ZYN","order":11,"orders_label":"11–15","stores":110,"share_stores":0.0342,"orders":1374,"share_orders":0.1232},{"key":"ZYN|16–20","brand":"ZYN","order":12,"orders_label":"16–20","stores":40,"share_stores":0.0124,"orders":714,"share_orders":0.064},{"key":"ZYN|21–30","brand":"ZYN","order":13,"orders_label":"21–30","stores":36,"share_stores":0.0112,"orders":903,"share_orders":0.0809},{"key":"ZYN|31–50","brand":"ZYN","order":14,"orders_label":"31–50","stores":16,"share_stores":0.005,"orders":595,"share_orders":0.0533},{"key":"ZYN|51+","brand":"ZYN","order":15,"orders_label":"51+","stores":4,"share_stores":0.0012,"orders":219,"share_orders":0.0196},{"key":"TEREA|1","brand":"TEREA","order":1,"orders_label":"1","stores":800,"share_stores":0.2971,"orders":800,"share_orders":0.0358},{"key":"TEREA|2","brand":"TEREA","order":2,"orders_label":"2","stores":362,"share_stores":0.1344,"orders":724,"share_orders":0.0324},{"key":"TEREA|3","brand":"TEREA","order":3,"orders_label":"3","stores":204,"share_stores":0.0758,"orders":612,"share_orders":0.0274},{"key":"TEREA|4","brand":"TEREA","order":4,"orders_label":"4","stores":145,"share_stores":0.0538,"orders":580,"share_orders":0.0259},{"key":"TEREA|5","brand":"TEREA","order":5,"orders_label":"5","stores":139,"share_stores":0.0516,"orders":695,"share_orders":0.0311},{"key":"TEREA|6","brand":"TEREA","order":6,"orders_label":"6","stores":92,"share_stores":0.0342,"orders":552,"share_orders":0.0247},{"key":"TEREA|7","brand":"TEREA","order":7,"orders_label":"7","stores":73,"share_stores":0.0271,"orders":511,"share_orders":0.0229},{"key":"TEREA|8","brand":"TEREA","order":8,"orders_label":"8","stores":77,"share_stores":0.0286,"orders":616,"share_orders":0.0275},{"key":"TEREA|9","brand":"TEREA","order":9,"orders_label":"9","stores":64,"share_stores":0.0238,"orders":576,"share_orders":0.0258},{"key":"TEREA|10","brand":"TEREA","order":10,"orders_label":"10","stores":59,"share_stores":0.0219,"orders":590,"share_orders":0.0264},{"key":"TEREA|11–15","brand":"TEREA","order":11,"orders_label":"11–15","stores":212,"share_stores":0.0787,"orders":2704,"share_orders":0.1209},{"key":"TEREA|16–20","brand":"TEREA","order":12,"orders_label":"16–20","stores":164,"share_stores":0.0609,"orders":2968,"share_orders":0.1327},{"key":"TEREA|21–30","brand":"TEREA","order":13,"orders_label":"21–30","stores":163,"share_stores":0.0605,"orders":4060,"share_orders":0.1815},{"key":"TEREA|31–50","brand":"TEREA","order":14,"orders_label":"31–50","stores":108,"share_stores":0.0401,"orders":4110,"share_orders":0.1838},{"key":"TEREA|51+","brand":"TEREA","order":15,"orders_label":"51+","stores":31,"share_stores":0.0115,"orders":2265,"share_orders":0.1013}]};
+</script>
+<script>
+/* Standalone runtime for the PMI dashboard: the small part of d3 the page uses, and a
+   minimal `dash` object (draw / data / colors / setLink) reading data embedded in the file.
+   Lets the exported HTML open offline in any browser with no claude.ai engine. */
+(function () {
+  'use strict';
+
+  // ---------- d3 subset ----------
+  var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var MONTH = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  var MINUS = '−';
+
+  function group(n, dp) {
+    return Math.abs(n).toLocaleString('en-GB', { minimumFractionDigits: dp, maximumFractionDigits: dp });
+  }
+  function signed(v, body, plus) {
+    var neg = v < 0 && Number(body.replace(/[^0-9.]/g, '')) !== 0;
+    return (neg ? MINUS : (plus ? '+' : '')) + body;
+  }
+  function si3(v) {
+    // d3.format('.3~s'): three significant digits, SI prefix, trailing zeros trimmed.
+    if (!v) return '0';
+    var x = Number(Math.abs(v).toPrecision(3));
+    var i = Math.max(0, Math.min(3, Math.floor(Math.log10(x) / 3)));
+    var body = String(Number((x / Math.pow(1000, i)).toPrecision(3))) + ['', 'k', 'M', 'G'][i];
+    return signed(v, body, false);
+  }
+  function format(spec) {
+    var m;
+    if (spec === '.3~s') return si3;
+    if ((m = /^,\.(\d)f$/.exec(spec))) {
+      var dp = +m[1];
+      return function (v) { return signed(v, group(v, dp), false); };
+    }
+    if ((m = /^(\+?)\.(\d)%$/.exec(spec))) {
+      var plus = m[1] === '+', d = +m[2];
+      return function (v) { return signed(v, (Math.abs(v) * 100).toFixed(d) + '%', plus); };
+    }
+    throw new Error('format not supported: ' + spec);
+  }
+  function utcFormat(spec) {
+    return function (date) {
+      var d = date.getUTCDate(), mo = date.getUTCMonth(), y = date.getUTCFullYear();
+      return spec.replace(/%-d|%b|%B|%Y/g, function (t) {
+        return t === '%-d' ? String(d) : t === '%b' ? MON[mo] : t === '%B' ? MONTH[mo] : String(y);
+      });
+    };
+  }
+  function max(arr, fn) {
+    var out;
+    (arr || []).forEach(function (a, i) {
+      var v = fn ? fn(a, i) : a;
+      if (v != null && (v = +v) >= v && (out === undefined || v > out)) out = v;
+    });
+    return out;
+  }
+  function sum(arr, fn) {
+    var s = 0;
+    (arr || []).forEach(function (a, i) { var v = +(fn ? fn(a, i) : a); if (v) s += v; });
+    return s;
+  }
+  var E10 = Math.sqrt(50), E5 = Math.sqrt(10), E2 = Math.sqrt(2);
+  function tickIncrement(start, stop, count) {
+    var step = (stop - start) / Math.max(0, count), power = Math.floor(Math.log10(step)), error = step / Math.pow(10, power);
+    var f = error >= E10 ? 10 : error >= E5 ? 5 : error >= E2 ? 2 : 1;
+    return power >= 0 ? f * Math.pow(10, power) : -Math.pow(10, -power) / f;
+  }
+  function ticks(start, stop, count) {
+    if (!(count > 0) || start === stop) return [start];
+    var inc = tickIncrement(start, stop, count), out = [], i;
+    if (!isFinite(inc) || inc === 0) return out;
+    if (inc > 0) { for (i = Math.ceil(start / inc); i <= Math.floor(stop / inc); i++) out.push(i * inc); }
+    else { inc = -inc; for (i = Math.ceil(start * inc); i <= Math.floor(stop * inc); i++) out.push(i / inc); }
+    return out;
+  }
+  function scaleLinear() {
+    var d = [0, 1], r = [0, 1];
+    function s(v) { return d[1] === d[0] ? (r[0] + r[1]) / 2 : r[0] + (v - d[0]) / (d[1] - d[0]) * (r[1] - r[0]); }
+    s.domain = function (x) { if (!arguments.length) return d.slice(); d = [+x[0], +x[1]]; return s; };
+    s.range = function (x) { if (!arguments.length) return r.slice(); r = [+x[0], +x[1]]; return s; };
+    s.ticks = function (n) { return ticks(d[0], d[1], n == null ? 10 : n); };
+    s.nice = function (n) {
+      var count = n == null ? 10 : n, start = d[0], stop = d[1], prestep, step, k = 10;
+      while (k-- > 0) {
+        step = tickIncrement(start, stop, count);
+        if (step === prestep) break;
+        if (step > 0) { start = Math.floor(start / step) * step; stop = Math.ceil(stop / step) * step; }
+        else if (step < 0) { start = Math.ceil(start * step) / step; stop = Math.floor(stop * step) / step; }
+        else break;
+        prestep = step;
+      }
+      d = [start, stop];
+      return s;
+    };
+    return s;
+  }
+  function scaleBand() {
+    var dom = [], r0 = 0, r1 = 1, pi = 0, po = 0, step = 1, bw = 1, start = 0;
+    function rescale() {
+      var n = dom.length;
+      step = (r1 - r0) / Math.max(1, n - pi + po * 2);
+      start = r0 + (r1 - r0 - step * (n - pi)) * 0.5;
+      bw = step * (1 - pi);
+    }
+    function s(v) { var i = dom.indexOf(v); return i < 0 ? undefined : start + step * i; }
+    s.domain = function (x) { if (!arguments.length) return dom.slice(); dom = x.slice(); rescale(); return s; };
+    s.range = function (x) { if (!arguments.length) return [r0, r1]; r0 = +x[0]; r1 = +x[1]; rescale(); return s; };
+    s.paddingInner = function (x) { if (!arguments.length) return pi; pi = Math.min(1, x); rescale(); return s; };
+    s.paddingOuter = function (x) { if (!arguments.length) return po; po = x; rescale(); return s; };
+    s.bandwidth = function () { return bw; };
+    s.step = function () { return step; };
+    return s;
+  }
+  window.d3 = { format: format, utcFormat: utcFormat, max: max, sum: sum, scaleLinear: scaleLinear, scaleBand: scaleBand };
+
+  // ---------- dash: draw / data / colors / setLink ----------
+  var DATA = window.__PM_DATA__ || {};
+  var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  // Categorical palette (validated light and dark steps): Trade App, Vape Retailer, Sub Distro,
+  // FMCG Wholesaler, International Distributor.
+  var COLORS = dark
+    ? ['#338ced', '#e76624', '#00a888', '#d28e05', '#e24d8b', '#0aac23', '#9887ef', '#eb6263']
+    : ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#008a17', '#6a4ce2', '#ec4647'];
+  var fns = {}, widths = new WeakMap(), charts = [], pending = false;
+
+  function run(name, el) {
+    try { fns[name](el); } catch (e) { if (window.console) console.error('draw ' + name, e); }
+    widths.set(el, el.clientWidth);
+  }
+  function drawAll(name) {
+    if (!fns[name]) return;
+    document.querySelectorAll('[data-draw="' + name + '"]').forEach(function (el) { run(name, el); });
+  }
+  // Charts in hidden tabs have no width until shown, and widths change when the window does.
+  // Shortly after a resize or a tab / view switch, redraw any chart whose width changed.
+  // (A ResizeObserver here fed back into itself and froze the page.)
+  function check() {
+    pending = false;
+    charts.forEach(function (c) {
+      var w = c.el.clientWidth;
+      if (w && w !== widths.get(c.el)) run(c.name, c.el);
+    });
+  }
+  function schedule() {
+    if (pending) return;
+    pending = true;
+    setTimeout(check, 16);
+  }
+  window.addEventListener('resize', schedule);
+  window.addEventListener('load', schedule);
+  if (typeof MutationObserver === 'function') {
+    new MutationObserver(schedule).observe(document.body, { attributes: true, attributeFilter: ['hidden'], subtree: true });
+  }
+
+  window.dash = {
+    colors: COLORS,
+    data: function (id) {
+      return DATA[id] ? { status: 'ok', data: DATA[id] } : { status: 'error', data: [] };
+    },
+    draw: function (name, fn) {
+      if (fn) {
+        if (!fns[name]) {
+          document.querySelectorAll('.pm-chart[data-draw="' + name + '"]').forEach(function (el) { charts.push({ name: name, el: el }); });
+        }
+        fns[name] = fn;
+      }
+      drawAll(name);
+      schedule();
+    },
+    setLink: function (id) {
+      if (window.history && history.replaceState) history.replaceState(null, '', '#' + id);
+      else location.hash = id;
+    }
+  };
+})();
+
+</script>
+<script>
+(function () {
+  'use strict';
+  var CH = ['Trade App', 'Vape Retailer', 'Sub Distro', 'FMCG Wholesaler', 'International Distributor'];
+  var QS = ['Q1', 'Q2', 'Q3', 'Q4'];
+  var PERIODS = ['Q1', 'Q2', 'Q3', 'Q4', 'YTD'];
+  var PLABEL = { Q1: 'Q1', Q2: 'Q2', Q3: 'Q3', Q4: 'Q4 to date', YTD: '2026' };
+  var PM = window.PM = window.PM || {};
+  if (!PM.mode) PM.mode = 'total';
+  var SVGNS = 'http://www.w3.org/2000/svg';
+
+  // ---------- formatting ----------
+  function compact(v) {
+    if (Math.abs(v) < 1000) return d3.format(',.0f')(v);
+    return d3.format('.3~s')(v).replace('k', 'K').replace('G', 'B');
+  }
+  var utcDate = function (v) { return new Date(String(v).slice(0, 10) + 'T00:00:00Z'); };
+  var FMT = {
+    int: function (v) { return d3.format(',.0f')(v); },
+    intk: compact,
+    gbp: function (v) { return '£' + d3.format(',.0f')(v); },
+    gbpk: function (v) { return '£' + compact(v); },
+    gbp2: function (v) { return '£' + d3.format(',.2f')(v); },
+    dec1: function (v) { return d3.format(',.1f')(v); },
+    pct: function (v) { return d3.format('.1%')(v); },
+    pct0: function (v) { return d3.format('.0%')(v); },
+    date: function (v) { return d3.utcFormat('%-d %b %Y')(utcDate(v)); },
+    dshort: function (v) { return d3.utcFormat('%-d %b')(utcDate(v)); }
+  };
+  function empty(v) { return v === null || v === undefined || v === '' || (typeof v === 'number' && isNaN(v)); }
+  PM.fmt = function (v, f) { return empty(v) ? '—' : (FMT[f] || FMT.int)(v); };
+  function deltaText(v) { return empty(v) ? '—' : d3.format('+.1%')(v); }
+  function deltaClass(v) { return empty(v) || Math.abs(v) < 0.0005 ? 'pm-flat' : (v > 0 ? 'pm-up' : 'pm-down'); }
+  function setDelta(node, v) {
+    node.classList.remove('pm-up', 'pm-down', 'pm-flat');
+    node.classList.add(deltaClass(v));
+    node.textContent = deltaText(v);
+  }
+
+  // ---------- colours ----------
+  var colors = function () { return dash.colors || []; };
+  PM.chColor = function (ch) { var i = CH.indexOf(ch); return colors()[i] || 'var(--cds-chart-muted)'; };
+  function inkFor(node) {
+    var c = getComputedStyle(node).fill || '';
+    var n = (c.match(/-?[\d.]+/g) || []).map(Number);
+    var lum = null;
+    if (/^rgb/.test(c) && n.length >= 3) lum = rel(n[0] / 255, n[1] / 255, n[2] / 255);
+    else if (/^color\(srgb/.test(c) && n.length >= 3) lum = rel(n[0], n[1], n[2]);
+    else if (/^okl(ab|ch)/.test(c) && n.length) { var L = n[0] > 1 ? n[0] / 100 : n[0]; lum = Math.pow(L, 3); }
+    if (lum === null) return '#1a1a1a';
+    return lum < 0.36 ? '#ffffff' : '#1a1a1a';
+  }
+  function rel(r, g, b) {
+    var f = function (x) { return x <= 0.04045 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); };
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+  }
+
+  // ---------- data helpers ----------
+  function parseWhere(w) {
+    return String(w || '').split('&').filter(Boolean).map(function (p) {
+      var i = p.indexOf('=');
+      return [decodeURIComponent(p.slice(0, i)), decodeURIComponent(p.slice(i + 1))];
+    });
+  }
+  function findRow(rows, where) {
+    var pairs = parseWhere(where);
+    return (rows || []).find(function (r) { return pairs.every(function (kv) { return String(r[kv[0]]) === kv[1]; }); });
+  }
+  // Returns the datasets when all are ok; otherwise draws the state and returns null.
+  function ready(el, ids) {
+    var ds = ids.map(function (id) { return dash.data(id); });
+    var bad = ds.find(function (d) { return d.status !== 'ok'; });
+    if (!bad) { el.classList.remove('dash-skeleton'); return ds; }
+    if (bad.status === 'loading') return null;
+    el.classList.remove('dash-skeleton');
+    var p = document.createElement('p');
+    p.className = 'pm-fail';
+    p.textContent = bad.status === 'error' ? 'This chart couldn’t load its data.' : '—';
+    el.replaceChildren(p);
+    return null;
+  }
+
+  // ---------- svg helpers ----------
+  function svgEl(tag, attrs, parent) {
+    var n = document.createElementNS(SVGNS, tag);
+    Object.keys(attrs || {}).forEach(function (k) { n.setAttribute(k, attrs[k]); });
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+  function makeSvg(el, w, h, label) {
+    var svg = svgEl('svg', { width: w, height: h, viewBox: '0 0 ' + w + ' ' + h, role: 'img', 'aria-label': label, class: 'pm-svg' });
+    el.replaceChildren(svg);
+    return svg;
+  }
+  function text(parent, x, y, str, attrs) {
+    var t = svgEl('text', Object.assign({ x: x, y: y }, attrs || {}), parent);
+    t.textContent = str;
+    return t;
+  }
+  // Column with rounded top (data end) and square base.
+  function colPath(x, yTop, yBase, w, r) {
+    var h = yBase - yTop;
+    if (h <= 0) return '';
+    r = Math.min(r, h, w / 2);
+    return 'M' + x + ',' + yBase + 'V' + (yTop + r) + 'Q' + x + ',' + yTop + ' ' + (x + r) + ',' + yTop +
+      'H' + (x + w - r) + 'Q' + (x + w) + ',' + yTop + ' ' + (x + w) + ',' + (yTop + r) + 'V' + yBase + 'Z';
+  }
+  function makeTip(el) {
+    var t = document.createElement('div');
+    t.className = 'pm-tip';
+    t.hidden = true;
+    el.appendChild(t);
+    return {
+      show: function (title, items, x, y) {
+        var h = document.createElement('div');
+        h.className = 'pm-tip-h';
+        h.textContent = title;
+        var rows = items.map(function (it) {
+          var r = document.createElement('div');
+          r.className = 'pm-tip-r' + (it.total ? ' pm-tip-total' : '');
+          if (it.color) { var s = document.createElement('i'); s.className = 'pm-sw'; s.style.background = it.color; r.appendChild(s); }
+          var a = document.createElement('span'); a.textContent = it.label;
+          var b = document.createElement('b'); b.textContent = it.value;
+          r.appendChild(a); r.appendChild(b);
+          return r;
+        });
+        t.replaceChildren.apply(t, [h].concat(rows));
+        t.hidden = false;
+        var W = el.clientWidth, tw = t.offsetWidth, th = t.offsetHeight;
+        var left = x + 14;
+        if (left + tw > W) left = Math.max(0, x - tw - 14);
+        var top = Math.max(0, Math.min(y - th / 2, el.clientHeight - th));
+        t.style.left = left + 'px';
+        t.style.top = top + 'px';
+      },
+      hide: function () { t.hidden = true; }
+    };
+  }
+  function hover(node, tip, el, fn, mark) {
+    node.setAttribute('tabindex', '0');
+    var show = function (ev) {
+      var box = el.getBoundingClientRect();
+      var x, y;
+      if (ev && ev.clientX !== undefined && ev.type !== 'focus') { x = ev.clientX - box.left; y = ev.clientY - box.top; }
+      else { var b = node.getBoundingClientRect(); x = b.left - box.left + b.width / 2; y = b.top - box.top + b.height / 2; }
+      var c = fn();
+      tip.show(c.title, c.items, x, y);
+    };
+    // Hovering a mark dims the others, so the one being read stands out.
+    var svg = node.ownerSVGElement;
+    var on = function (ev) {
+      if (mark && svg) { svg.classList.add('pm-focus'); mark.classList.add('pm-hot'); }
+      show(ev);
+    };
+    var off = function () {
+      tip.hide();
+      if (mark && svg) { svg.classList.remove('pm-focus'); mark.classList.remove('pm-hot'); }
+    };
+    node.addEventListener('mousemove', on);
+    node.addEventListener('focus', on);
+    node.addEventListener('mouseleave', off);
+    node.addEventListener('blur', off);
+  }
+  function charW(s) { return String(s).length * 6.6 + 4; }
+
+  // ---------- chart finish: fills, hatching, entry motion ----------
+  var drawn = typeof WeakSet === 'function' ? new WeakSet() : null;
+  // A chart grows in on its first draw only; redraws (resize, data refresh) stay still.
+  function firstDraw(el) {
+    if (!drawn || drawn.has(el)) return false;
+    drawn.add(el);
+    return true;
+  }
+  var gid = 0;
+  function defsOf(svg) { return svg.querySelector('defs') || svgEl('defs', {}, svg); }
+  // Vertical gradient in the series colour: full strength at the data end, softer at the base.
+  function painter(svg) {
+    var cache = {};
+    return function (color) {
+      if (cache[color]) return cache[color];
+      var id = 'pm-g' + (++gid);
+      var g = svgEl('linearGradient', { id: id, x1: 0, y1: 0, x2: 0, y2: 1 }, defsOf(svg));
+      var a = svgEl('stop', { offset: '0' }, g);
+      a.style.stopColor = color;
+      var b = svgEl('stop', { offset: '1' }, g);
+      b.style.stopColor = color;
+      b.style.stopOpacity = '0.66';
+      return (cache[color] = 'url(#' + id + ')');
+    };
+  }
+  // Diagonal hatching laid over a part period (Q4 to date, December to date).
+  function hatch(svg) {
+    var id = 'pm-h' + (++gid);
+    var p = svgEl('pattern', { id: id, width: 6, height: 6, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, defsOf(svg));
+    svgEl('rect', { width: 2.5, height: 6, class: 'pm-hatch' }, p);
+    return 'url(#' + id + ')';
+  }
+  function grow(node, anim, delay, axis) {
+    if (!anim) return node;
+    node.classList.add(axis === 'x' ? 'pm-grow-x' : 'pm-grow-y');
+    node.style.animationDelay = delay + 'ms';
+    return node;
+  }
+  function fadeIn(node, anim, delay) {
+    if (!anim) return node;
+    node.classList.add('pm-fade-in');
+    node.style.animationDelay = delay + 'ms';
+    return node;
+  }
+
+  // ---------- single values ----------
+  dash.draw('val', function (el) {
+    var d = dash.data(el.dataset.source);
+    if (d.status === 'loading') return;
+    el.classList.remove('dash-skeleton');
+    if (d.status !== 'ok') { el.textContent = '—'; return; }
+    var r = findRow(d.data, el.dataset.where);
+    el.textContent = r ? PM.fmt(r[el.dataset.field], el.dataset.fmt) : '—';
+  });
+  dash.draw('delta', function (el) {
+    var d = dash.data(el.dataset.source);
+    if (d.status === 'loading') return;
+    el.classList.remove('dash-skeleton');
+    if (d.status !== 'ok') { el.textContent = '—'; return; }
+    var r = findRow(d.data, el.dataset.where);
+    setDelta(el, r ? r[el.dataset.field] : null);
+  });
+
+  // ---------- overview: units sold by quarter ----------
+  dash.draw('qmini', function (el) {
+    var ds = ready(el, ['quarters']);
+    if (!ds) return;
+    var brand = el.dataset.brand;
+    var data = QS.map(function (q) { return ds[0].data.find(function (r) { return r.brand === brand && r.period === q; }); }).filter(Boolean);
+    var W = el.clientWidth;
+    if (!W || !data.length) return;
+    var anim = firstDraw(el);
+    var H = 244, m = { t: 52, r: 4, b: 42, l: 4 };
+    var x = d3.scaleBand().domain(data.map(function (d) { return d.period; })).range([m.l, W - m.r]).paddingInner(0.3).paddingOuter(0.08);
+    var max = d3.max(data, function (d) { return +d.units; }) || 1;
+    var y = d3.scaleLinear().domain([0, max]).range([H - m.b, m.t]);
+    var bw = Math.min(80, x.bandwidth());
+    var svg = makeSvg(el, W, H, brand + ' units sold by quarter, 2026');
+    var paint = painter(svg), stripes = null;
+    var tip = makeTip(el);
+    data.forEach(function (d, i) {
+      var cx = x(d.period) + x.bandwidth() / 2, x0 = cx - bw / 2;
+      var v = +d.units;
+      var prev = i > 0 ? data[i - 1] : null;
+      // Change on the quarter before, on average months, so the part quarter compares fairly.
+      var chg = prev && +prev.units_per_month ? +d.units_per_month / +prev.units_per_month - 1 : null;
+      var g = svgEl('g', { class: 'pm-mark' }, svg);
+      svgEl('path', { d: colPath(x0, 10, H - m.b, bw, 10), class: 'pm-track' }, g);
+      var bar = grow(svgEl('g', {}, g), anim, i * 90);
+      var p = svgEl('path', { d: colPath(x0, y(v), H - m.b, bw, 8), class: d.partial ? 'pm-partial' : '' }, bar);
+      p.style.fill = paint(colors()[0]);
+      if (d.partial) {
+        var hp = svgEl('path', { d: colPath(x0, y(v), H - m.b, bw, 8) }, bar);
+        hp.style.fill = stripes || (stripes = hatch(svg));
+      }
+      fadeIn(text(g, cx, y(v) - 10, PM.fmt(v, 'intk'), { 'text-anchor': 'middle', class: 'pm-val pm-big' }), anim, 420 + i * 90);
+      if (chg !== null && isFinite(chg)) {
+        fadeIn(text(g, cx, y(v) - 29, (chg >= 0 ? '▲ ' : '▼ ') + d3.format('.1%')(Math.abs(chg)), { 'text-anchor': 'middle', class: 'pm-sdelta ' + (chg >= 0 ? 'pm-up' : 'pm-down') }), anim, 520 + i * 90);
+      }
+      text(g, cx, H - m.b + 17, d.period, { 'text-anchor': 'middle', class: 'pm-val' });
+      if (d.partial) text(g, cx, H - m.b + 32, 'to ' + PM.fmt(d.end, 'dshort'), { 'text-anchor': 'middle' });
+      var hit = svgEl('rect', { x: x(d.period), y: 0, width: x.bandwidth(), height: H, class: 'pm-hit' }, svg);
+      hover(hit, tip, el, function () {
+        var items = [
+          { label: 'Units sold', value: PM.fmt(d.units, 'int') },
+          { label: 'Average month', value: PM.fmt(d.units_per_month, 'int') }
+        ];
+        if (chg !== null && isFinite(chg)) items.push({ label: 'vs ' + prev.period + ', average month', value: deltaText(chg) });
+        items.push({ label: 'Net sales', value: PM.fmt(d.net_sales, 'gbp') },
+          { label: 'Orders', value: PM.fmt(d.orders, 'int') },
+          { label: 'Total stores', value: PM.fmt(d.stores, 'int') });
+        return { title: d.label + (d.partial ? ' (to ' + PM.fmt(d.end, 'dshort') + ')' : ''), items: items };
+      }, g);
+    });
+  });
+
+  // ---------- overview: units sold by month ----------
+  dash.draw('mmini', function (el) {
+    var ds = ready(el, ['monthly']);
+    if (!ds) return;
+    var brand = el.dataset.brand;
+    var byM = {};
+    ds[0].data.forEach(function (r) {
+      if (r.brand !== brand) return;
+      var o = byM[r.month] || (byM[r.month] = { month: r.month, quarter: r.quarter, sales: 0, units: 0, orders: 0, partial: false });
+      o.sales += +r.net_sales || 0;
+      o.units += +r.units || 0;
+      o.orders += +r.orders || 0;
+      if (r.partial === true || r.partial === 'true') o.partial = true;
+    });
+    var data = Object.keys(byM).sort().map(function (k) { return byM[k]; });
+    var W = el.clientWidth;
+    if (!W || !data.length) return;
+    var H = 224, anim = firstDraw(el), stripes = null;
+    var peak = d3.max(data, function (d) { return d.units; }) || 1;
+    var y = d3.scaleLinear().domain([0, peak]).nice().range([H - 40, 22]);
+    var ticks = y.ticks(4);
+    var lw = d3.max(ticks, function (t) { return charW(compact(t)); });
+    var m = { t: 22, r: 4, b: 40, l: lw + 6 };
+    var x = d3.scaleBand().domain(data.map(function (d) { return d.month; })).range([m.l, W - m.r]).paddingInner(0.24).paddingOuter(0.08);
+    var bw = Math.min(44, x.bandwidth());
+    var svg = makeSvg(el, W, H, brand + ' units sold by month, 2026');
+    var paint = painter(svg);
+    var tip = makeTip(el);
+    ticks.forEach(function (t) {
+      svgEl('line', { x1: m.l, x2: W - m.r, y1: Math.round(y(t)) + 0.5, y2: Math.round(y(t)) + 0.5, class: t === 0 ? 'pm-axis' : 'pm-grid' }, svg);
+      text(svg, m.l - 6, y(t) + 4, compact(t), { 'text-anchor': 'end' });
+    });
+    QS.forEach(function (q, qi) {
+      var ms = data.filter(function (d) { return d.quarter === q; });
+      if (!ms.length) return;
+      var x0 = x(ms[0].month), x1 = x(ms[ms.length - 1].month) + x.bandwidth();
+      if (qi > 0) {
+        var sx = Math.round(x0 - x.step() * x.paddingInner() / 2) + 0.5;
+        svgEl('line', { x1: sx, x2: sx, y1: m.t, y2: H - 4, class: 'pm-sep' }, svg);
+      }
+      text(svg, (x0 + x1) / 2, H - 6, q, { 'text-anchor': 'middle', class: 'pm-val' });
+    });
+    var fmtM = d3.utcFormat('%b');
+    data.forEach(function (d, i) {
+      var cx = x(d.month) + x.bandwidth() / 2;
+      var g = svgEl('g', { class: 'pm-mark' }, svg);
+      var bar = grow(svgEl('g', {}, g), anim, i * 45);
+      var p = svgEl('path', { d: colPath(cx - bw / 2, y(d.units), y(0), bw, 6), class: d.partial ? 'pm-partial' : '' }, bar);
+      p.style.fill = paint(colors()[0]);
+      if (d.partial) {
+        var hp = svgEl('path', { d: colPath(cx - bw / 2, y(d.units), y(0), bw, 6) }, bar);
+        hp.style.fill = stripes || (stripes = hatch(svg));
+      }
+      if (d.units === peak) fadeIn(text(g, cx, y(d.units) - 8, PM.fmt(d.units, 'intk'), { 'text-anchor': 'middle', class: 'pm-val' }), anim, 650);
+      text(g, cx, H - m.b + 16, fmtM(utcDate(d.month + '-01')), { 'text-anchor': 'middle' });
+      var hit = svgEl('rect', { x: x(d.month) - x.step() * x.paddingInner() / 2, y: m.t, width: x.step(), height: H - m.b - m.t, class: 'pm-hit' }, svg);
+      hover(hit, tip, el, function () {
+        return {
+          title: d3.utcFormat('%B %Y')(utcDate(d.month + '-01')) + (d.partial ? ' (month to date)' : ''),
+          items: [
+            { label: 'Units sold', value: PM.fmt(d.units, 'int') },
+            { label: 'Net sales', value: PM.fmt(d.sales, 'gbp') },
+            { label: 'Orders', value: PM.fmt(d.orders, 'int') }
+          ]
+        };
+      }, g);
+    });
+  });
+
+  // ---------- brand: monthly units by channel ----------
+  dash.draw('monthly', function (el) {
+    var ds = ready(el, ['monthly']);
+    if (!ds) return;
+    var brand = el.dataset.brand;
+    var rows = ds[0].data.filter(function (r) { return r.brand === brand; });
+    var months = Array.from(new Set(rows.map(function (r) { return r.month; }))).sort();
+    var chans = CH.filter(function (c) { return rows.some(function (r) { return r.channel === c && +r.units > 0; }); });
+    var byM = months.map(function (mk) {
+      var o = { month: mk, partial: false, sales: 0, quarter: '' };
+      chans.forEach(function (c) { o[c] = 0; });
+      rows.filter(function (r) { return r.month === mk; }).forEach(function (r) {
+        if (chans.indexOf(r.channel) >= 0) o[r.channel] = +r.units;
+        o.sales += +r.net_sales || 0;
+        if (r.partial === true || r.partial === 'true') o.partial = true;
+        o.quarter = r.quarter;
+      });
+      o.total = d3.sum(chans, function (c) { return o[c]; });
+      return o;
+    });
+    var W = el.clientWidth;
+    if (!W || !byM.length) return;
+    var H = 300;
+    var y = d3.scaleLinear().domain([0, d3.max(byM, function (d) { return d.total; }) || 1]).nice().range([H - 46, 12]);
+    var ticks = y.ticks(5);
+    var lw = d3.max(ticks, function (t) { return charW(compact(t)); });
+    var m = { t: 12, r: 6, b: 46, l: lw + 8 };
+    var x = d3.scaleBand().domain(months).range([m.l, W - m.r]).paddingInner(0.24).paddingOuter(0.1);
+    var bw = Math.min(48, x.bandwidth());
+    var svg = makeSvg(el, W, H, brand + ' units by month and channel, 2026');
+    var tip = makeTip(el);
+    var anim = firstDraw(el), stripes = null;
+    var peak = d3.max(byM, function (d) { return d.total; });
+    ticks.forEach(function (t) {
+      svgEl('line', { x1: m.l, x2: W - m.r, y1: Math.round(y(t)) + 0.5, y2: Math.round(y(t)) + 0.5, class: t === 0 ? 'pm-axis' : 'pm-grid' }, svg);
+      text(svg, m.l - 8, y(t) + 4, compact(t), { 'text-anchor': 'end' });
+    });
+    // quarter separators and labels
+    QS.forEach(function (q, qi) {
+      var ms = byM.filter(function (d) { return d.quarter === q; });
+      if (!ms.length) return;
+      var x0 = x(ms[0].month), x1 = x(ms[ms.length - 1].month) + x.bandwidth();
+      if (qi > 0) {
+        var sx = Math.round(x0 - x.step() * x.paddingInner() / 2) + 0.5;
+        svgEl('line', { x1: sx, x2: sx, y1: m.t, y2: H - 4, class: 'pm-sep' }, svg);
+      }
+      text(svg, (x0 + x1) / 2, H - 6, q, { 'text-anchor': 'middle', class: 'pm-val' });
+    });
+    var fmtM = d3.utcFormat('%b');
+    byM.forEach(function (d, mi) {
+      var cx = x(d.month) + x.bandwidth() / 2;
+      var g = svgEl('g', { class: 'pm-mark' }, svg);
+      var stack = grow(svgEl('g', {}, g), anim, mi * 45);
+      var topIdx = -1;
+      chans.forEach(function (c, i) { if (d[c] > 0) topIdx = i; });
+      var acc = 0;
+      chans.forEach(function (c, i) {
+        var v = d[c];
+        if (!(v > 0)) return;
+        var yb = y(acc), yt = y(acc + v);
+        acc += v;
+        var bottom = i > 0 && acc - v > 0 ? yb - 2 : yb;
+        if (bottom - yt < 0.5) return;
+        var p = svgEl('path', { d: i === topIdx ? colPath(cx - bw / 2, yt, bottom, bw, 6) : 'M' + (cx - bw / 2) + ',' + yt + 'H' + (cx + bw / 2) + 'V' + bottom + 'H' + (cx - bw / 2) + 'Z', class: d.partial ? 'pm-partial' : '' }, stack);
+        p.style.fill = PM.chColor(c);
+      });
+      if (d.partial && d.total > 0) {
+        var hp = svgEl('path', { d: colPath(cx - bw / 2, y(d.total), y(0), bw, 6) }, stack);
+        hp.style.fill = stripes || (stripes = hatch(svg));
+      }
+      if (d.total === peak) fadeIn(text(g, cx, y(d.total) - 8, compact(d.total), { 'text-anchor': 'middle', class: 'pm-val' }), anim, 750);
+      text(g, cx, H - m.b + 16, fmtM(utcDate(d.month + '-01')), { 'text-anchor': 'middle' });
+      var hit = svgEl('rect', { x: x(d.month) - x.step() * x.paddingInner() / 2, y: m.t, width: x.step(), height: H - m.b - m.t, class: 'pm-hit' }, svg);
+      hover(hit, tip, el, function () {
+        var items = chans.filter(function (c) { return d[c] > 0; }).reverse().map(function (c) {
+          return { label: c, value: PM.fmt(d[c], 'int'), color: PM.chColor(c) };
+        });
+        items.push({ label: 'Total units', value: PM.fmt(d.total, 'int'), total: true });
+        items.push({ label: 'Net sales', value: PM.fmt(d.sales, 'gbp') });
+        return { title: d3.utcFormat('%B %Y')(utcDate(d.month + '-01')) + (d.partial ? ' (month to date)' : ''), items: items };
+      }, g);
+    });
+  });
+
+  // ---------- brand: 100% bars by quarter (channel mix) ----------
+  dash.draw('mixbar', function (el) {
+    var ds = ready(el, ['channels']);
+    if (!ds) return;
+    var brand = el.dataset.brand;
+    var rows = ds[0].data.filter(function (r) { return r.brand === brand; });
+    var segKey = 'channel', shareKey = 'share_units';
+    var segs = CH.filter(function (c) { return rows.some(function (r) { return r.channel === c; }); });
+    var color = PM.chColor;
+    var W = el.clientWidth;
+    if (!W) return;
+    var rowH = 30, gap = 10, labW = 84, anim = firstDraw(el);
+    var H = PERIODS.length * (rowH + gap) - gap + 2;
+    var plotW = Math.max(40, W - labW);
+    var svg = makeSvg(el, W, H, brand + ' share of units by channel, by quarter');
+    var tip = makeTip(el);
+    PERIODS.forEach(function (p, pi) {
+      var y0 = pi * (rowH + gap);
+      text(svg, 0, y0 + rowH / 2 + 4, PLABEL[p], { class: p === 'YTD' ? 'pm-val' : '' });
+      var xc = labW;
+      var row = grow(svgEl('g', {}, svg), anim, pi * 70, 'x');
+      segs.forEach(function (s) {
+        var r = rows.find(function (z) { return z.period === p && z[segKey] === s; });
+        var share = r ? +r[shareKey] : 0;
+        var w = share * plotW;
+        if (!(w > 0)) return;
+        var bx = xc + 1, bwid = Math.max(0, w - 2);
+        xc += w;
+        if (bwid < 0.5) return;
+        var sg = svgEl('g', { class: 'pm-mark' }, row);
+        var rect = svgEl('rect', { x: bx, y: y0, width: bwid, height: rowH, rx: Math.min(5, bwid / 2) }, sg);
+        rect.style.fill = color(s);
+        var lbl = share >= 0.1 ? d3.format('.0%')(share) : d3.format('.1%')(share);
+        if (bwid >= charW(lbl) + 8) {
+          var t = text(sg, bx + 7, y0 + rowH / 2 + 4, lbl, { class: 'pm-in' });
+          t.style.fill = inkFor(rect);
+        }
+        var hit = svgEl('rect', { x: bx, y: y0 - gap / 2, width: bwid, height: rowH + gap, class: 'pm-hit' }, svg);
+        hover(hit, tip, el, function () {
+          var items = [{ label: s, value: PM.fmt(share, 'pct'), color: color(s) },
+            { label: 'Units sold', value: PM.fmt(r.units, 'int') }];
+          items.push({ label: 'Net sales', value: PM.fmt(r.net_sales, 'gbp') }, { label: 'Stores', value: PM.fmt(r.stores, 'int') });
+          return { title: p === 'YTD' ? '2026 to date' : PLABEL[p] + ' 2026', items: items };
+        }, sg);
+      });
+    });
+  });
+
+  // ---------- tables ----------
+  function td(content, cls) {
+    var c = document.createElement('td');
+    if (cls) c.className = cls;
+    if (content instanceof Node) c.appendChild(content); else c.textContent = content;
+    return c;
+  }
+  function tableState(tb, cols, d) {
+    if (d.status === 'ok') return true;
+    if (d.status === 'loading') return false;
+    var tr = document.createElement('tr');
+    var c = td(d.status === 'error' ? 'This table couldn’t load its data.' : '—', 'pm-l pm-fail');
+    c.colSpan = cols;
+    tr.appendChild(c);
+    tb.replaceChildren(tr);
+    return false;
+  }
+  function shareCell(v, max) {
+    var w = document.createElement('span');
+    w.className = 'pm-sharecell';
+    var t = document.createElement('span');
+    t.textContent = PM.fmt(v, 'pct');
+    var b = document.createElement('i');
+    b.className = 'pm-bar';
+    b.style.width = Math.max(1, Math.round((+v / (max || 1)) * 56)) + 'px';
+    b.style.background = colors()[0];
+    w.appendChild(t);
+    w.appendChild(b);
+    return w;
+  }
+  dash.draw('skus', function (tb) {
+    var d = dash.data('skus');
+    // ZYN has no Strength column (it is in each product name); IQOS TEREA keeps Range.
+    var hasSeg = !!tb.closest('table').querySelector('th[data-field="segment"]');
+    if (!tableState(tb, hasSeg ? 10 : 9, d)) return;
+    var brand = tb.dataset.brand;
+    var rows = d.data.filter(function (r) { return r.brand === brand; }).sort(function (a, b) { return a.rank - b.rank; });
+    var maxShare = d3.max(rows, function (r) { return +r.share; });
+    tb.replaceChildren.apply(tb, rows.map(function (r) {
+      var tr = document.createElement('tr');
+      tr.setAttribute('data-key', encodeURIComponent(r.key));
+      var name = document.createElement('span');
+      name.textContent = r.product;
+      var pc = td(name, 'pm-l pm-wrap');
+      if (r.launched_2026 === true || r.launched_2026 === 'true') {
+        var bdg = document.createElement('span'); bdg.className = 'pm-badge'; bdg.textContent = 'New in 2026'; pc.appendChild(bdg);
+      }
+      var cells = [td(String(r.rank)), pc];
+      if (hasSeg) cells.push(td(r.segment, 'pm-l'));
+      cells.concat([td(PM.fmt(r.q1, 'int')), td(PM.fmt(r.q2, 'int')), td(PM.fmt(r.q3, 'int')), td(PM.fmt(r.q4, 'int')),
+        td(PM.fmt(r.ytd_units, 'int')), td(shareCell(r.share, maxShare)), td(PM.fmt(r.ytd_sales, 'gbp'))]).forEach(function (c) { tr.appendChild(c); });
+      return tr;
+    }));
+  });
+
+  // Quarter table: four metrics, each quarter with a bar scaled to the row's largest quarter.
+  dash.draw('qtable', function (tb) {
+    var d = dash.data('scorecard');
+    if (!tableState(tb, 6, d)) return;
+    var brand = tb.dataset.brand;
+    var rows = d.data.filter(function (r) { return r.brand === brand; }).sort(function (a, b) { return a.order - b.order; });
+    tb.replaceChildren.apply(tb, rows.map(function (r) {
+      var tr = document.createElement('tr');
+      tr.setAttribute('data-key', encodeURIComponent(r.key));
+      tr.appendChild(td(r.metric, 'pm-l'));
+      var max = d3.max(QS, function (q) { return +r[q.toLowerCase()] || 0; }) || 0;
+      QS.concat(['YTD']).forEach(function (q) {
+        var v = r[q.toLowerCase()];
+        var c = td('', q === 'YTD' ? 'pm-ytd' : '');
+        var n = document.createElement('span');
+        n.className = 'pm-num';
+        n.textContent = PM.fmt(v, r.fmt);
+        c.appendChild(n);
+        if (q !== 'YTD' && !empty(v) && max > 0) {
+          var b = document.createElement('i');
+          b.className = 'pm-qbar' + (q === 'Q4' ? ' pm-partial' : '');
+          b.style.width = Math.max(2, Math.round(+v / max * 100)) + '%';
+          b.style.backgroundColor = colors()[0];
+          c.appendChild(b);
+        }
+        tr.appendChild(c);
+      });
+      return tr;
+    }));
+  });
+
+  // Re-orders: stores by number of 2026 orders.
+  dash.draw('reorders', function (tb) {
+    var d = dash.data('reorders');
+    if (!tableState(tb, 4, d)) return;
+    var brand = tb.dataset.brand;
+    var rows = d.data.filter(function (r) { return r.brand === brand; }).sort(function (a, b) { return a.order - b.order; });
+    var max = d3.max(rows, function (r) { return +r.share_stores; });
+    tb.replaceChildren.apply(tb, rows.map(function (r) {
+      var tr = document.createElement('tr');
+      tr.setAttribute('data-key', encodeURIComponent(r.key));
+      [td(r.orders_label, 'pm-l'), td(PM.fmt(r.stores, 'int')), td(shareCell(r.share_stores, max)),
+        td(PM.fmt(r.share_orders, 'pct'))].forEach(function (x) { tr.appendChild(x); });
+      return tr;
+    }));
+  });
+
+  dash.draw('chantable', function (tb) {
+    var d = dash.data('channels');
+    if (!tableState(tb, 6, d)) return;
+    var brand = tb.dataset.brand;
+    var rows = d.data.filter(function (r) { return r.brand === brand && r.period === 'YTD'; })
+      .sort(function (a, b) { return CH.indexOf(a.channel) - CH.indexOf(b.channel); });
+    tb.replaceChildren.apply(tb, rows.map(function (r) {
+      var tr = document.createElement('tr');
+      tr.setAttribute('data-key', encodeURIComponent(r.key));
+      var c = document.createElement('span');
+      c.className = 'pm-chcell';
+      var sw = document.createElement('i');
+      sw.className = 'pm-sw';
+      sw.style.background = PM.chColor(r.channel);
+      var nm = document.createElement('span');
+      nm.textContent = r.channel;
+      c.appendChild(sw); c.appendChild(nm);
+      [td(c, 'pm-l'), td(PM.fmt(r.units, 'int')), td(PM.fmt(r.share_units, 'pct')), td(PM.fmt(r.net_sales, 'gbp')),
+        td(PM.fmt(r.stores, 'int')), td(PM.fmt(r.net_price, 'gbp2'))].forEach(function (x) { tr.appendChild(x); });
+      return tr;
+    }));
+  });
+
+  // ---------- legend swatches (static legends in the HTML) ----------
+  document.querySelectorAll('.pm-sw[data-ch]').forEach(function (s) { s.style.background = PM.chColor(s.getAttribute('data-ch')); });
+  var root = document.getElementById('pm-top');
+  if (root && colors()[0]) root.style.setProperty('--pm-accent', colors()[0]);
+
+  // ---------- tabs ----------
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.pm-tab'));
+  var btns = Array.prototype.slice.call(document.querySelectorAll('.pm-tabbtn'));
+  PM.current = PM.current || 'overview';
+  function openTab(id, link) {
+    if (!tabs.some(function (t) { return t.id === id; })) return;
+    PM.current = id;
+    tabs.forEach(function (t) { t.hidden = t.id !== id; });
+    btns.forEach(function (b) { b.setAttribute('aria-selected', String(b.getAttribute('data-tab') === id)); });
+    document.querySelectorAll('[data-tab-show]').forEach(function (n) { n.hidden = n.getAttribute('data-tab-show') !== id; });
+    if (link) {
+      dash.setLink(id);
+      // Switching tabs while scrolled down: start the new tab just under the sticky tab bar.
+      var bar = document.querySelector('.pm-tabsbar'), sec = document.getElementById(id);
+      if (bar && sec && sec.getBoundingClientRect().top < bar.getBoundingClientRect().bottom) { sec.style.scrollMarginTop = (bar.offsetHeight + 8) + 'px'; sec.scrollIntoView({ block: 'start' }); }
+    }
+  }
+  btns.forEach(function (b) { b.addEventListener('click', function () { openTab(b.getAttribute('data-tab'), true); }); });
+  document.querySelectorAll('[data-goto]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      openTab(b.getAttribute('data-goto'), true);
+      var top = document.getElementById('pm-top');
+      if (top && top.scrollIntoView) top.scrollIntoView({ block: 'start' });
+    });
+  });
+  var hash = (location.hash || '').replace('#', '');
+  openTab(hash && document.getElementById(hash) && tabs.some(function (t) { return t.id === hash; }) ? hash : PM.current, false);
+
+  // ---------- overview toggle: quarter totals vs per month ----------
+  function setMode(mode) {
+    PM.mode = mode;
+    document.querySelectorAll('.pm-seg [data-mode]').forEach(function (o) { o.setAttribute('aria-pressed', String(o.getAttribute('data-mode') === mode)); });
+    document.querySelectorAll('[data-mode-show]').forEach(function (s) { s.hidden = s.getAttribute('data-mode-show') !== mode; });
+    dash.draw(mode === 'month' ? 'mmini' : 'qmini');
+  }
+  document.querySelectorAll('.pm-seg [data-mode]').forEach(function (b) {
+    b.addEventListener('click', function () { setMode(b.getAttribute('data-mode')); });
+  });
+  if (PM.mode !== 'total') setMode(PM.mode === 'month' ? 'month' : 'total');
+
+  // ---------- print: every tab on its own page ----------
+  window.addEventListener('beforeprint', function () { tabs.forEach(function (t) { t.hidden = false; }); });
+  window.addEventListener('afterprint', function () { openTab(PM.current, false); });
+})();
+
+</script>
+</body>
+</html>
