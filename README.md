@@ -1,6 +1,6 @@
 # PMI 2026 Dashboard: ZYN & IQOS TEREA
 
-VSL's 2026 quarterly performance for ZYN (nicotine pouches) and IQOS TEREA (heated tobacco sticks), across all trade channels. Data runs to 6 December 2026.
+VSL's 2026 quarterly performance for ZYN (nicotine pouches) and IQOS TEREA (heated tobacco sticks), across all trade channels. Data runs to 8 December 2026.
 
 **View it live:** https://vsl-dashboards.github.io/PMI-2026-Dashboard/
 
